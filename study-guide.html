@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP0704 Finance Toolkit – Study Guide</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dfe3e8;--bg:#fafbfc;--card:#fff;--acc:#1f5fbf;--good:#17804a;--bad:#b3261e;--tint:#eef4fc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#14233b;color:#fff;padding:28px 20px}
+header h1{margin:0 0 4px;font-size:26px}
+header p{margin:0;color:#c9d6ea}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap;padding:8px 12px}
+nav a{display:inline-block;margin-right:14px;color:var(--acc);text-decoration:none;font-size:14px;font-weight:600}
+main{max-width:920px;margin:0 auto;padding:20px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:18px 0}
+h2{margin:0 0 10px;font-size:22px;color:#14233b}
+h3{margin:20px 0 6px;font-size:17px}
+table{border-collapse:collapse;width:100%;margin:8px 0 14px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f1f4f8}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:700;background:#f7f9fc}
+tr.key td{font-weight:700;color:var(--acc)}
+.f{background:var(--tint);border-left:4px solid var(--acc);padding:8px 12px;margin:8px 0;border-radius:4px;font-family:Consolas,"Courier New",monospace;font-size:14.5px}
+.tip{background:#fff8e6;border-left:4px solid #e0a100;padding:8px 12px;margin:10px 0;border-radius:4px}
+.trap{background:#fdeeee;border-left:4px solid var(--bad);padding:8px 12px;margin:10px 0;border-radius:4px}
+details{border:1px solid var(--line);border-radius:6px;padding:6px 12px;margin:8px 0;background:#fcfdfe}
+summary{cursor:pointer;font-weight:600;color:var(--acc)}
+.small{font-size:13.5px;color:var(--mute)}
+ul,ol{padding-left:22px;margin:6px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+@media print{nav{display:none}section{break-inside:avoid}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="homebar" style="background:#0d1a2e;padding:6px 14px;font:600 13.5px system-ui,sans-serif"><a href="index.html" style="color:#9fc1ff;text-decoration:none">← EP0704 home</a> &nbsp; <a href="templates.html" style="color:#9fc1ff;text-decoration:none">Templates</a></div>
+<header>
+  <h1>EP0704 Finance Toolkit for Business: Study Guide</h1>
+  <p>Main concepts and step-by-step calculations for Topics 1–5, with worked answers from your tutorials and practice papers.</p>
+</header>
+<nav>
+  <a href="#exam">Exam map</a><a href="#t1">T1 Intro to FM</a><a href="#t2">T2 Accounting</a><a href="#is">T3 Income stmt</a><a href="#re">T3 Retained earnings</a><a href="#bs">T3 Balance sheet</a><a href="#full">Full worked Q12</a><a href="#t4">T4 Ratios</a><a href="#dupont">DuPont</a><a href="#tvm">T5 TVM</a><a href="#ans">Tutorial answers</a><a href="#traps">Traps</a>
+</nav>
+<main>
+
+<section id="exam">
+<h2>1. What the MST looks like</h2>
+<p>Both practice papers use the same layout:</p>
+<table>
+<tr><th>Part</th><th>What it tests</th><th>How to score</th></tr>
+<tr><td>Q1–10 MCQ</td><td>Topic 1 (goal of firm, business forms, agency), Topic 2–3 (accounting equation, statements, accrual), plus quick calculations like gross or operating profit</td><td>Know the definitions in this guide word for word</td></tr>
+<tr><td>Q11 short answer</td><td>A case study: business forms (pros/cons), agency problem signs, ways to fix it</td><td>Always link each point to the case (name the person, the decision)</td></tr>
+<tr><td>Q12 short answer</td><td>Prepare the <b>Income Statement → Retained Earnings → Balance Sheet</b> from a list of items, with straight-line depreciation and 17% tax. Then one theory part about retained earnings</td><td>Biggest marks. Learn the 3 templates in section 4–6 and practise the full example in section 7</td></tr>
+</table>
+<div class="tip">The formula sheet only covers <b>Time Value of Money</b> (Topic 5). Nothing on it helps with statements or ratios, so you must memorise the statement layouts and the ratio formulas.</div>
+<p class="small">The module's weighting: Intro 10%, Accounting basics 18%, Statements 20%, Ratios 18%, TVM 18%, Capital budgeting 16% (across MST and EST).</p>
+</section>
+
+<section id="t1">
+<h2>2. Topic 1: Introduction to Financial Management</h2>
+<h3>Goal of the firm</h3>
+<p><b>Maximise shareholder wealth</b>: increase the value of the firm and its <b>share price</b> over time. It is not profit maximisation, market share or customer discounts.</p>
+<p><b>Why not just maximise profit?</b> (the "three reasons")</p>
+<ol>
+<li><b>Cash flows:</b> profit uses accounting rules and non-cash items (such as depreciation); value comes from real cash.</li>
+<li><b>Timing:</b> profit ignores <i>when</i> money arrives; $1 today is worth more than $1 later.</li>
+<li><b>Risk:</b> profit ignores how uncertain the cash flows are.</li>
+</ol>
+<p>That's why we value firms using <b>cash flows rather than accounting profits</b> (Set 1 Q2).</p>
+
+<h3>Three decisions of a financial manager</h3>
+<ul>
+<li><b>Investment:</b> which assets or projects to buy (new machinery).</li>
+<li><b>Financing:</b> how to raise money, debt vs equity (issue shares).</li>
+<li><b>Short-term cash planning / working capital:</b> day-to-day cash, paying bills and salaries.</li>
+</ul>
+
+<h3>Forms of business</h3>
+<table>
+<tr><th></th><th>Sole proprietorship</th><th>Partnership</th><th>Corporation (company)</th></tr>
+<tr><td>Pros</td><td>Easy to set up; owner keeps all profit; taxed once</td><td>More skills and capital; shared responsibility; taxed once</td><td><b>Limited liability</b>; easier to raise large funds (shares); shares easy to transfer; continues forever (separate legal entity)</td></tr>
+<tr><td>Cons</td><td><b>Unlimited liability</b>; limited capital; ends with the owner</td><td><b>Unlimited liability</b>; partner conflicts; hard to transfer ownership</td><td>Complex and costly to set up; more regulation; <b>double taxation</b>; <b>agency problems</b></td></tr>
+</table>
+<ul>
+<li><b>Limited liability:</b> owners can lose only what they invested.</li>
+<li><b>Double taxation:</b> the company is taxed on its profit, then shareholders are taxed again on the dividends they receive.</li>
+</ul>
+
+<h3>Agency problem</h3>
+<ul>
+<li><b>Principal</b> = shareholders (owners). <b>Agent</b> = managers.</li>
+<li><b>Cause:</b> ownership is separated from control, and the two sides have <b>different goals and interests</b>. Managers may chase salary, perks and job security.</li>
+<li><b>Agency costs</b> are the costs of monitoring managers and aligning them. They are borne by the <b>shareholders</b>, not the managers. (Set 1 Q3: the FALSE statement is "agency costs are paid by the managers.")</li>
+<li><b>Signs</b> (Set 1 Q11b, Louis):
+  <ul>
+  <li>making big decisions without board approval</li>
+  <li>giving contracts to personal contacts</li>
+  <li>pay and perks rising while profits fall</li>
+  </ul></li>
+<li><b>Fixes:</b>
+  <ul>
+  <li>stock options or shares (the manager becomes an owner)</li>
+  <li>performance-based pay (bonus tied to profit, share price or KPIs)</li>
+  <li>shareholder voting to elect the board or replace managers</li>
+  <li>threat of a (hostile) takeover, after which poor managers get replaced</li>
+  </ul></li>
+</ul>
+<div class="tip"><b>How to write a "suggest and explain" answer:</b> name the strategy, then say how it works, then why it aligns interests. For example: "Give Louis stock options. Their value rises only if the share price rises, so Louis gains only when shareholders gain, which aligns his interest with theirs."</div>
+</section>
+
+<section id="t2">
+<h2>3. Topic 2: Basics of Accounting</h2>
+<p><b>Accounting</b> is <b>identifying, measuring and communicating</b> economic information to users:</p>
+<ul>
+<li><b>Identify:</b> decide which events are financial transactions (a sale, yes; a chat, no).</li>
+<li><b>Measure:</b> put them in dollars.</li>
+<li><b>Communicate:</b> report them in financial statements.</li>
+</ul>
+
+<div class="two">
+<div><h3>Financial vs management accounting</h3>
+<table>
+<tr><th>Financial</th><th>Management</th></tr>
+<tr><td>For <b>external</b> users</td><td>For <b>internal</b> managers</td></tr>
+<tr><td>Follows standards; required by law</td><td>No set rules; optional</td></tr>
+<tr><td>Past, whole company, yearly</td><td>Future-looking, by department, any time</td></tr>
+</table></div>
+<div><h3>Users and what they look at</h3>
+<ul>
+<li><b>Investors:</b> profit, dividends, growth (buy or sell?)</li>
+<li><b>Lenders/banks:</b> ability to repay (lend?)</li>
+<li><b>Managers:</b> planning and control</li>
+<li><b>Suppliers:</b> will we get paid?</li>
+<li><b>Employees:</b> job security, pay</li>
+<li><b>Government:</b> tax, regulation</li>
+<li><b>Customers:</b> will the firm survive?</li>
+</ul></div>
+</div>
+
+<h3>Assets</h3>
+<ul>
+<li><b>Current assets:</b> turned into cash within 1 year (cash, accounts receivable, inventory, prepaid expenses).</li>
+<li><b>Fixed / non-current assets:</b> used long term (land, buildings, machinery, vehicles).</li>
+<li><b>Intangible assets:</b> no physical form (goodwill, patents, copyrights).</li>
+</ul>
+<p><b>Trade receivables</b> (debtors) = customers owe <i>us</i>, so they're an asset. <b>Trade payables</b> (creditors) = <i>we</i> owe suppliers, so they're a liability.</p>
+
+<h3>The accounting equation</h3>
+<div class="f">Assets = Liabilities + Equity (Capital)<br>Equity = Assets − Liabilities</div>
+<details><summary>Tutorial Q5 worked</summary>
+<ol type="a">
+<li>Equity = 25,000 − 10,000 = <b>$15,000</b></li>
+<li>Assets = 12,000 + 8,000 = <b>$20,000</b></li>
+<li>Assets = 6,000 + 9,000 + 5,000 = 20,000. Liabilities = 8,000 + 2,000 = 10,000. Capital = <b>$10,000</b></li>
+</ol></details>
+
+<h3>Transactions: the equation must stay balanced</h3>
+<p>For each transaction ask: what comes in, and what goes out or what's owed?</p>
+<table>
+<tr><th>Annie Bakery (Tutorial Q6)</th><th>Assets</th><th>Liabilities</th><th>Equity</th></tr>
+<tr><td>a) Bank loan $5,000 received</td><td>↑ 5,000 (cash)</td><td>↑ 5,000 (loan)</td><td>–</td></tr>
+<tr><td>b) Equipment bought on credit $2,000</td><td>↑ 2,000</td><td>↑ 2,000 (payable)</td><td>–</td></tr>
+<tr><td>c) Repaid $4,000 of loan by cheque</td><td>↓ 4,000 (cash)</td><td>↓ 4,000</td><td>–</td></tr>
+<tr><td>d) Owner paid supplier $300 from own pocket</td><td>–</td><td>↓ 300</td><td>↑ 300 (owner put money in)</td></tr>
+<tr><td>e) Received $800 from a debtor</td><td>↑ cash 800, ↓ receivables 800 (no net change)</td><td>–</td><td>–</td></tr>
+</table>
+<p><b>Buying machinery with a short-term loan</b> (Set 1 Q6): assets ↑, liabilities ↑, equity unchanged. Answer <b>D</b>.</p>
+</section>
+
+<section id="is">
+<h2>4. Topic 3: Income Statement (Statement of Comprehensive Income)</h2>
+<p>It shows <b>performance over a period</b> ("For the year ended …"): revenue minus expenses gives net income.</p>
+<h3>Template (memorise this order)</h3>
+<table>
+<tr><th>Company name<br>Income Statement for the Year Ended 31 December 20XX</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales</td><td></td><td class="n">X</td></tr>
+<tr><td>Less: Cost of Goods Sold</td><td></td><td class="n">(X)</td></tr>
+<tr class="key"><td>Gross Profit</td><td></td><td class="n">X</td></tr>
+<tr><td>Less: Operating Expenses: salaries, rent, utilities, insurance, advertising, selling & admin, <b>depreciation</b></td><td class="n">each item</td><td class="n">(total)</td></tr>
+<tr class="key"><td>Operating Income (EBIT)</td><td></td><td class="n">X</td></tr>
+<tr><td>Less: Interest Expense</td><td></td><td class="n">(X)</td></tr>
+<tr class="key"><td>Earnings Before Tax (EBT)</td><td></td><td class="n">X</td></tr>
+<tr><td>Less: Tax (EBT × tax rate)</td><td></td><td class="n">(X)</td></tr>
+<tr class="key"><td>Net Income</td><td></td><td class="n">X</td></tr>
+</table>
+<div class="f">Gross Profit = Sales − COGS<br>EBIT (Operating income) = Gross Profit − Operating expenses<br>EBT = EBIT − Interest<br>Tax = EBT × tax rate<br>Net Income = EBT − Tax</div>
+<div class="trap"><b>What does NOT go in the income statement:</b>
+<ul>
+<li>balance sheet items: cash, receivables, inventory, accumulated depreciation, fixed assets, payables, debt, common stock</li>
+<li><b>dividends</b>: they go in the Retained Earnings statement, because they're a share of profit, not an expense</li>
+<li>allowance for bad debts: the school's answer (Set 2 Q9) is that it's not a component of the income statement</li>
+</ul>
+<b>Interest is not an operating expense.</b> It goes below EBIT.</div>
+
+<h3>Depreciation (straight-line)</h3>
+<div class="f">Depreciation expense per year = (Cost − Salvage value) ÷ Useful life</div>
+<ul>
+<li><b>Depreciation expense</b> = this year's share of the cost. It goes in the <b>income statement</b>.</li>
+<li><b>Accumulated depreciation</b> = all depreciation so far. It's subtracted from the asset in the <b>balance sheet</b>.</li>
+<li>So depreciation appears in <b>both</b> statements (Set 1 Q10 → D).</li>
+<li>It's a <b>non-cash</b> expense: it lowers profit, but no cash leaves.</li>
+</ul>
+<details><summary>Brewery machine (T1W4 Q6): $5,000, 5 years, $0 salvage, end of Year 3</summary>
+<p>Depreciation per year = (5,000 − 0) ÷ 5 = $1,000<br>Accumulated depreciation after 3 years = 3 × 1,000 = <b>$3,000</b><br>Net book value = 5,000 − 3,000 = <b>$2,000</b></p></details>
+
+<h3>Quick MCQ calculations</h3>
+<ul>
+<li>Set 1 Q5: operating income = 600,000 − 400,000 − 120,000 = <b>$80,000 (B)</b></li>
+<li>Set 2 Q5: <i>gross</i> profit = 500,000 − 300,000 = <b>$200,000</b>. Operating expenses are ignored for gross profit.</li>
+<li>T1W5 Q2: GP = 1,000,000 − 430,000 = 570,000. Net profit = 570,000 − 370,000 = 200,000 (no interest or tax given).</li>
+</ul>
+
+<h3>Accrual vs cash basis, and net income vs cash flow</h3>
+<ul>
+<li><b>Accrual</b> (what we use): record revenue when <b>earned</b> and expenses when <b>incurred</b>, regardless of when cash moves.</li>
+<li><b>Cash basis:</b> record only when cash is received or paid.</li>
+<li>Net income ≠ cash flow because of:
+  <ul>
+  <li><b>timing</b>: a credit sale raises profit now, but cash arrives later</li>
+  <li><b>non-cash expenses</b>: depreciation lowers profit, but no cash leaves</li>
+  </ul></li>
+<li>Buying equipment for cash: cash ↓, but profit is unchanged (it's an asset, not an expense).</li>
+</ul>
+<p><b>Dividends vs interest:</b></p>
+<ul>
+<li><b>Interest</b> is paid to <b>lenders</b>. It's an expense in the income statement, it's compulsory, and it's paid before tax.</li>
+<li><b>Dividends</b> are paid to <b>shareholders</b> out of net income. They're optional and go in the RE statement.</li>
+</ul>
+</section>
+
+<section id="re">
+<h2>5. Topic 3: Statement of Retained Earnings</h2>
+<div class="f">Ending RE = Beginning RE + Net Income − Dividends</div>
+<table>
+<tr><th>Company name<br>Statement of Retained Earnings for the Year Ended …</th><th class="n">$</th></tr>
+<tr><td>Beginning Retained Earnings</td><td class="n">X</td></tr>
+<tr><td>Add: Net Income (from the income statement)</td><td class="n">X</td></tr>
+<tr><td></td><td class="n">X</td></tr>
+<tr><td>Less: Dividends paid</td><td class="n">(X)</td></tr>
+<tr class="key"><td>Ending Retained Earnings → goes to the Balance Sheet equity section</td><td class="n">X</td></tr>
+</table>
+<ul>
+<li><b>Retained earnings</b> = profit kept in the business after expenses, tax and dividends, which can be reinvested (Set 1 Q7 → A).</li>
+<li>RE rises when <b>net income rises</b> (Set 2 Q4 → C).</li>
+<li>Net income links the income statement to the balance sheet <b>through retained earnings</b> (Set 2 Q10 → B).</li>
+</ul>
+<details><summary>Kiwi Co (T1W5 Q5)</summary>
+<p>Dividends = $0.25 × 100,000 shares = 25,000<br>Ending RE = 250,000 + 170,000 − 25,000 = <b>$395,000</b></p></details>
+<h3>Theory parts that come with Q12</h3>
+<p><b>"High net profits but low retained earnings": why?</b></p>
+<ol>
+<li><b>High dividend payout:</b> most of the profit is paid out to shareholders, so little is kept.</li>
+<li><b>Past losses</b> (accumulated deficits) from earlier years are still being offset, which drags RE down. Owner drawings or share buybacks funded from RE have the same effect.</li>
+</ol>
+<p><b>"Two ways to use retained earnings to maximise shareholder returns"</b> (the school's answer):</p>
+<ol>
+<li><b>Pay it out:</b> dividends to shareholders (or drawings).</li>
+<li><b>Reinvest</b> in the business: capital expenditure, R&D, new locations or expansion, and other growth investments.</li>
+</ol>
+</section>
+
+<section id="bs">
+<h2>6. Topic 3: Balance Sheet (Statement of Financial Position)</h2>
+<p>It's a <b>snapshot at a point in time</b>, so the heading says "<b>As at</b> 31 December 20XX", not "for the year".</p>
+<p>Values are at <b>historical cost</b>, which is why book value can differ from market value (Set 1 Q9 → A).</p>
+<h3>Order (very important)</h3>
+<ol><li>Non-current (fixed) assets: longest life first, shown as <b>cost − accumulated depreciation</b></li><li>Current assets: <b>least liquid first, cash last</b> (Prepaid → Inventory → Receivables → Cash)</li><li>Intangible assets, if any</li><li>Current liabilities: due within 1 year (accounts payable, short-term debt, salaries payable)</li><li>Non-current liabilities: long-term debt, mortgages</li><li>Equity: common stock + retained earnings (the <b>ending</b> RE from the RE statement)</li></ol>
+<table>
+<tr><th>Company name<br>Balance Sheet as at 31 December 20XX</th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td><b>Non-current assets</b><br>Plant & Equipment (cost)<br>Less: Accumulated depreciation (<i>old + this year's</i>)</td><td class="n"><br>X<br>(X)</td><td></td></tr>
+<tr><td>Net Plant & Equipment</td><td></td><td class="n">X</td></tr>
+<tr><td><b>Current assets</b><br>Prepaid expenses<br>Inventory<br>Accounts receivable (net of allowance)<br>Cash</td><td class="n"><br>X<br>X<br>X<br>X</td><td class="n"><br><br><br><br>X</td></tr>
+<tr class="tot"><td>Total Assets</td><td></td><td class="n">X</td></tr>
+<tr><td><b>Current liabilities</b><br>Accounts payable<br>Short-term debt</td><td class="n"><br>X<br>X</td><td class="n"><br><br>X</td></tr>
+<tr><td>Long-term debt</td><td></td><td class="n">X</td></tr>
+<tr class="tot"><td>Total Liabilities</td><td></td><td class="n">X</td></tr>
+<tr><td><b>Shareholders' equity</b><br>Common stock<br>Retained earnings (ending)</td><td class="n"><br>X<br>X</td><td class="n"><br><br>X</td></tr>
+<tr class="tot"><td>Total Liabilities + Equity (must equal Total Assets)</td><td></td><td class="n">X</td></tr>
+</table>
+<h3>Two adjustments</h3>
+<div class="f">Net receivables = Accounts receivable − Allowance for doubtful (bad) debts<br>Net book value = Asset cost − Accumulated depreciation</div>
+<details><summary>Yeos Ltd (T1W4 Q7): receivables $45,000, allowance 10%</summary>
+<p>Allowance = 10% × 45,000 = 4,500<br>Trade receivables 45,000, less allowance (4,500) = <b>$40,500</b> shown under current assets.</p></details>
+<div class="trap"><b>The #1 Q12 mistake:</b> the question gives accumulated depreciation <b>at the end of LAST year</b> (e.g. "31/12/2023" when the balance sheet is for 2024). You must <b>add this year's depreciation</b> to it before subtracting from cost.</div>
+</section>
+
+<section id="full">
+<h2>7. Full worked Q12: Practice Set 1 (TruckRent Ltd, 2024, tax 17%)</h2>
+<p>Do it in this order: <b>depreciation → Income Statement → RE → Balance Sheet</b>. Each statement feeds the next.</p>
+<h3>Step 0: Depreciation</h3>
+<div class="f">(650,000 − 10,000) ÷ 10 = $64,000 per year<br>Accumulated depreciation at 31/12/2024 = 211,000 + 64,000 = $275,000</div>
+<h3>(a) Income Statement for the year ended 31 December 2024</h3>
+<table>
+<tr><th></th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Sales</td><td></td><td class="n">1,500,000</td></tr>
+<tr><td>Less: Cost of Goods Sold</td><td></td><td class="n">(400,000)</td></tr>
+<tr class="key"><td>Gross Profit</td><td></td><td class="n">1,100,000</td></tr>
+<tr><td>Salaries and wages</td><td class="n">200,000</td><td></td></tr>
+<tr><td>Rent</td><td class="n">70,000</td><td></td></tr>
+<tr><td>Utilities</td><td class="n">25,000</td><td></td></tr>
+<tr><td>Insurance</td><td class="n">7,000</td><td></td></tr>
+<tr><td>Selling and admin</td><td class="n">20,000</td><td></td></tr>
+<tr><td>Depreciation</td><td class="n">64,000</td><td></td></tr>
+<tr><td>Total operating expenses</td><td></td><td class="n">(386,000)</td></tr>
+<tr class="key"><td>Operating Income (EBIT)</td><td></td><td class="n">714,000</td></tr>
+<tr><td>Less: Interest expense</td><td></td><td class="n">(40,000)</td></tr>
+<tr class="key"><td>EBT</td><td></td><td class="n">674,000</td></tr>
+<tr><td>Less: Tax 17% (674,000 × 0.17)</td><td></td><td class="n">(114,580)</td></tr>
+<tr class="key"><td>Net Income</td><td></td><td class="n">559,420</td></tr>
+</table>
+<h3>(b) Statement of Retained Earnings for the year ended 31 December 2024</h3>
+<table>
+<tr><td>Beginning retained earnings</td><td class="n">350,000</td></tr>
+<tr><td>Add: Net income</td><td class="n">559,420</td></tr>
+<tr><td></td><td class="n">909,420</td></tr>
+<tr><td>Less: Dividends</td><td class="n">(65,000)</td></tr>
+<tr class="key"><td>Ending retained earnings</td><td class="n">844,420</td></tr>
+</table>
+<h3>(c) Balance Sheet as at 31 December 2024</h3>
+<table>
+<tr><th></th><th class="n">$</th><th class="n">$</th></tr>
+<tr><td>Plant & Equipment</td><td class="n">650,000</td><td></td></tr>
+<tr><td>Less: Accumulated depreciation (211,000 + 64,000)</td><td class="n">(275,000)</td><td></td></tr>
+<tr><td>Net Plant & Equipment</td><td></td><td class="n">375,000</td></tr>
+<tr><td>Prepaid expenses</td><td class="n">25,000</td><td></td></tr>
+<tr><td>Inventory</td><td class="n">450,000</td><td></td></tr>
+<tr><td>Accounts receivable</td><td class="n">300,000</td><td></td></tr>
+<tr><td>Cash</td><td class="n">25,420</td><td></td></tr>
+<tr><td>Total current assets</td><td></td><td class="n">800,420</td></tr>
+<tr class="tot"><td>Total Assets</td><td></td><td class="n">1,175,420</td></tr>
+<tr><td>Accounts payable</td><td class="n">76,000</td><td></td></tr>
+<tr><td>Short-term debt</td><td class="n">100,000</td><td></td></tr>
+<tr><td>Total current liabilities</td><td></td><td class="n">176,000</td></tr>
+<tr><td>Long-term debt</td><td></td><td class="n">110,000</td></tr>
+<tr class="tot"><td>Total Liabilities</td><td></td><td class="n">286,000</td></tr>
+<tr><td>Common stock</td><td class="n">45,000</td><td></td></tr>
+<tr><td>Retained earnings (from b)</td><td class="n">844,420</td><td></td></tr>
+<tr><td>Total equity</td><td></td><td class="n">889,420</td></tr>
+<tr class="tot"><td>Total Liabilities + Equity</td><td></td><td class="n">1,175,420 ✓</td></tr>
+</table>
+<p>It balances: 1,175,420 = 1,175,420. If yours doesn't balance, check that you (1) added this year's depreciation to accumulated depreciation, (2) used <b>ending</b> RE, not beginning RE, and (3) left dividends out of the income statement.</p>
+<details><summary>Check yourself on Practice Set 2 (XYZ Tech, 2023): answers from the official solution</summary>
+<ul>
+<li>Depreciation = 420,000 ÷ 14 = 30,000</li>
+<li>Income statement: GP 600,000, total operating expenses 315,000, EBIT 285,000, EBT 270,000, tax 45,900, <b>NI 224,100</b></li>
+<li>RE = 150,000 + 224,100 − 30,000 = <b>344,100</b></li>
+<li>Balance sheet: net P&E = 420,000 − (120,000 + 30,000) = 270,000; current assets 455,000; <b>total assets 725,000</b></li>
+<li>Liabilities 330,900; equity 50,000 + 344,100 = 394,100; total 725,000 ✓</li>
+</ul></details>
+<details><summary>More practice: Dew's Consulting (class activity)</summary>
+<ul>
+<li>Revenue 36,700. Expenses 16,500 + 1,200 + 400 + 7,000 = 25,100. <b>NI = 11,600</b> (no interest or tax given)</li>
+<li>RE = 0 (no beginning balance given) + 11,600 − 2,000 dividends = <b>9,600</b></li>
+<li>Balance sheet: prepaid rent 9,000 + receivables 5,000 + cash 23,200 = <b>total assets 37,200</b></li>
+<li>Liabilities 7,100 + 1,500 = 8,600. Equity 19,000 + 9,600 = 28,600. Total 37,200 ✓</li>
+</ul></details>
+</section>
+
+<section id="t4">
+<h2>8. Topic 4: Financial Statement Analysis</h2>
+<p><b>Objective:</b> examine a firm's position and returns relative to risk, to forecast its future. You do this by comparing it with <b>other firms in the industry</b> and with its <b>own trend over time</b>.</p>
+<h3>Three approaches</h3>
+<ul>
+<li><b>Trend analysis:</b> compare statements year by year (direction, rate and amount of change).</li>
+<li><b>Common-size analysis:</b> in the income statement every item is a <b>% of sales</b>; in the balance sheet every item is a <b>% of total assets</b>. This lets you compare firms of different sizes.</li>
+<li><b>Ratio analysis:</b> relationships between numbers. There are 5 groups; market value ratios are not in your syllabus.</li>
+</ul>
+<div class="f">Common-size % = Item ÷ Sales × 100</div>
+
+<h3>All ratios you need</h3>
+<table>
+<tr><th>Group</th><th>Ratio</th><th>Formula</th><th>Higher means…</th></tr>
+<tr><td rowspan="3"><b>Liquidity</b><br>(pay short-term debts)</td><td>Current ratio</td><td>Current assets ÷ Current liabilities</td><td>more able to pay bills (≥ 1 generally safe)</td></tr>
+<tr><td>Quick (acid-test)</td><td>(Current assets − Inventory) ÷ Current liabilities</td><td>can pay without selling inventory</td></tr>
+<tr><td>Cash ratio</td><td>Cash ÷ Current liabilities</td><td>can pay with cash alone</td></tr>
+<tr><td rowspan="3"><b>Solvency / leverage</b><br>(long-term debt)</td><td>Debt ratio</td><td>Total liabilities ÷ Total assets</td><td><b>more debt, so more risk</b> (lower is safer)</td></tr>
+<tr><td>Times interest earned</td><td>EBIT ÷ Interest expense</td><td>covers interest more times</td></tr>
+<tr><td>Cash coverage</td><td>(EBIT + Depreciation) ÷ Interest expense</td><td>more cash to pay interest</td></tr>
+<tr><td rowspan="5"><b>Asset management</b><br>(efficiency)</td><td>Inventory turnover</td><td>COGS ÷ Inventory</td><td>sells stock faster</td></tr>
+<tr><td>Days' sales in inventory</td><td>365 ÷ Inventory turnover</td><td><b>lower</b> is better (stock held fewer days)</td></tr>
+<tr><td>Receivables turnover</td><td>Sales ÷ Accounts receivable</td><td>collects from customers faster</td></tr>
+<tr><td>Days' sales in receivables</td><td>365 ÷ Receivables turnover</td><td><b>lower</b> is better (collects sooner)</td></tr>
+<tr><td>Total asset turnover</td><td>Sales ÷ Total assets</td><td>more sales per $1 of assets</td></tr>
+<tr><td rowspan="3"><b>Profitability</b></td><td>Profit margin</td><td>Net income ÷ Sales</td><td>keeps more profit per $1 of sales</td></tr>
+<tr><td>ROA</td><td>Net income ÷ Total assets</td><td>more profit per $1 of assets</td></tr>
+<tr><td>ROE</td><td>Net income ÷ Shareholders' equity</td><td>more return per $1 shareholders invested</td></tr>
+</table>
+<div class="tip"><b>How to "comment" on ratios</b> (marks come from this): (1) state the number and its trend or comparison, (2) say what it means, (3) give a possible reason or risk. For example: "Current ratio fell from 1.88 to 1.55, so liquidity weakened. Current liabilities grew faster than current assets, which may make it harder to pay suppliers."</div>
+
+<h3>Worked: Jewel Co (T1W5 Q1)</h3>
+<table>
+<tr><th></th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th></tr>
+<tr><td>Current ratio = CA ÷ CL</td><td class="n">16,950/9,000 = 1.88</td><td class="n">1.74</td><td class="n">1.79</td><td class="n">1.55</td></tr>
+<tr><td>Quick = (CA − Inv) ÷ CL</td><td class="n">(16,950−6,000)/9,000 = 1.22</td><td class="n">1.19</td><td class="n">1.24</td><td class="n">1.14</td></tr>
+</table>
+<p><b>Comment:</b> both ratios stayed above 1, so liquidity is still adequate. But both drifted down, especially in 2023, because current liabilities rose faster than current assets. The quick ratio is steadier than the current ratio, so inventory isn't the main driver.</p>
+
+<details><summary>SSI vs Oaxis (T1W5 Q2)</summary>
+<p>Current ratio = 76.47 ÷ 76.29 = <b>1.00</b><br>Quick ratio = (76.47 − 2.45) ÷ 76.29 = <b>0.97</b><br>Oaxis has 0.90 and 0.66, so <b>SSI is more liquid</b>. SSI holds very little inventory, so its quick ratio is close to its current ratio.</p></details>
+<details><summary>Times interest earned and cash coverage (T1W5 Q4, Q5)</summary>
+<p><b>Q4:</b> X = 500,000 ÷ 50,000 = 10×. Y = 700,000 ÷ 70,000 = 10×. Interest coverage is <b>equal</b>: both earn 10 times their interest. Y is bigger in absolute terms but not safer by this ratio.</p>
+<p><b>Q5:</b> Cash coverage = (400,000 + 30,000) ÷ 50,000 = <b>8.6×</b>. Operating cash covers interest 8.6 times, a comfortable margin. Depreciation is added back because it's non-cash.</p></details>
+<details><summary>Common-size 2023, Fashion Enterprise (T1W5 Q6)</summary>
+<table>
+<tr><th>Item</th><th class="n">2022</th><th class="n">2023 (÷ 6,200,000)</th></tr>
+<tr><td>COGS</td><td class="n">58.5%</td><td class="n">62.9%</td></tr>
+<tr><td>Gross profit</td><td class="n">41.5%</td><td class="n">37.1%</td></tr>
+<tr><td>Sales & marketing</td><td class="n">14.7%</td><td class="n">9.5%</td></tr>
+<tr><td>Lease</td><td class="n">5.5%</td><td class="n">3.4%</td></tr>
+<tr><td>Depreciation</td><td class="n">3.4%</td><td class="n">16.1%</td></tr>
+<tr><td>EBIT</td><td class="n">18.5%</td><td class="n">8.1%</td></tr>
+<tr><td>Interest</td><td class="n">3.0%</td><td class="n">3.9%</td></tr>
+<tr><td>Net income</td><td class="n">12%</td><td class="n">3.4%</td></tr>
+</table>
+<p><b>Investigate:</b></p>
+<ul>
+<li>Sales fell from 7.1M to 6.2M.</li>
+<li>COGS rose as a % of sales, so gross margin was squeezed.</li>
+<li><b>Depreciation jumped</b> from 3.4% to 16.1%. Big new assets? A change of depreciation method?</li>
+<li>Interest rose as a % of sales (more borrowing?).</li>
+<li>Net margin collapsed from 12% to 3.4%.</li>
+</ul></details>
+<details><summary>Debt ratio, Company XYZ (T1W5 Q7)</summary>
+<p>Year 1: 800 ÷ 1,200 = 66.7%. Year 2: 850 ÷ 1,400 = 60.7%. Year 3: 900 ÷ 1,600 = 56.25%.</p>
+<p>The share of assets funded by debt is falling, so financial risk is decreasing and solvency improving. Assets grew faster than liabilities.</p>
+<p><b>Recommend:</b> keep funding growth with equity or retained earnings, and keep monitoring interest coverage.</p></details>
+<details><summary>Inventory turnover, furniture firms (T2W1 Q1)</summary>
+<table>
+<tr><th></th><th class="n">2020</th><th class="n">2021</th><th class="n">2022</th></tr>
+<tr><td>Scanteak</td><td class="n">3.84</td><td class="n">3.76</td><td class="n">3.85</td></tr>
+<tr><td>Loft Furnishing</td><td class="n">4.10</td><td class="n">2.38</td><td class="n">2.44</td></tr>
+<tr><td>TeakWood</td><td class="n">3.86</td><td class="n">3.84</td><td class="n">4.10</td></tr>
+</table>
+<ul>
+<li><b>Scanteak</b> is stable.</li>
+<li><b>TeakWood</b> improved to the best in 2022.</li>
+<li><b>Loft</b> dropped sharply after 2020: inventory nearly doubled while COGS barely rose. That points to overstocking or slow sales, with the risk of obsolete stock.</li>
+</ul></details>
+<details><summary>Profitability, beverage firms (T2W1 Q2)</summary>
+<table>
+<tr><th></th><th class="n">Profit margin</th><th class="n">ROA</th><th class="n">ROE</th></tr>
+<tr><td>Gold Drinks</td><td class="n">16,869/125,577 = 13.4%</td><td class="n">6.4%</td><td class="n">24.4%</td></tr>
+<tr><td>Tropical Fresh</td><td class="n">10.1%</td><td class="n">8.5%</td><td class="n">56.3%</td></tr>
+<tr><td>Sun Supplies</td><td class="n">13.1%</td><td class="n">8.6%</td><td class="n">39.6%</td></tr>
+</table>
+<p><b>(a) Which is most profitable?</b> It depends on the measure:</p>
+<ul>
+<li>Gold has the best margin.</li>
+<li>Sun has the best ROA.</li>
+<li>Tropical has by far the best ROE.</li>
+</ul>
+<p>That's why it's hard to pick one.</p>
+<p><b>(b) Least debt?</b> The gap between ROE and ROA comes from leverage. <b>Gold Drinks</b> has the smallest gap, so it uses the <b>least debt</b> (equity multiplier 3.78, vs Sun 4.59 and Tropical 6.59).</p></details>
+</section>
+
+<section id="dupont">
+<h2>9. DuPont analysis</h2>
+<div class="f">ROE = Profit margin × Total asset turnover × Equity multiplier<br>    = (NI ÷ Sales) × (Sales ÷ Total assets) × (Total assets ÷ Equity)</div>
+<p>The three parts are:</p>
+<ul>
+<li><b>Operating efficiency / profitability:</b> profit margin</li>
+<li><b>Asset-use efficiency:</b> asset turnover</li>
+<li><b>Financial leverage:</b> equity multiplier, which reflects <b>financial risk</b></li>
+</ul>
+<p><b>Why use it instead of just NI ÷ Equity?</b> It shows <i>what drives</i> ROE. A high ROE could come from real performance (margin, efficiency) or just from <b>high debt</b>, which is risky.</p>
+<details><summary>Geotherm (T2W1 Q5)</summary><p>ROE = 6% × 1.2 × 1.5 = <b>10.8%</b></p></details>
+<details><summary>Walmart vs Target (T2W1 Q3)</summary>
+<table>
+<tr><th></th><th class="n">Profit margin</th><th class="n">Asset turnover</th><th class="n">Equity multiplier</th><th class="n">ROE</th></tr>
+<tr><td>Walmart</td><td class="n">13.7/403.9 = 3.39%</td><td class="n">403.9/167.8 = 2.41</td><td class="n">167.8/65.5 = 2.56</td><td class="n">20.9%</td></tr>
+<tr><td>Target</td><td class="n">2.6/65.3 = 3.98%</td><td class="n">65.3/47.0 = 1.39</td><td class="n">47.0/13.6 = 3.46</td><td class="n">19.1%</td></tr>
+</table>
+<ul>
+<li>Target has the higher margin and more leverage.</li>
+<li>Walmart uses its assets far more efficiently.</li>
+<li>If Target matched Walmart's turnover: 3.98% × 2.407 × 3.456 = <b>≈ 33.1% ROE</b>.</li>
+</ul></details>
+<h3>Limitations of ratio analysis (learn all 5)</h3>
+<ol>
+<li>Industry averages are only approximations.</li>
+<li>Seasonal factors distort ratios (a retailer in December).</li>
+<li>Inflation distorts assets recorded at historical cost.</li>
+<li>Different accounting practices (depreciation or inventory methods) make comparisons unreliable.</li>
+<li>There's no universal "good" ratio; it depends on the industry and situation.</li>
+</ol>
+</section>
+
+<section id="tvm">
+<h2>10. Topic 5: Time Value of Money (the formula sheet)</h2>
+<p><b>Core idea:</b> $1 today is worth more than $1 later, because it can earn interest.</p>
+<ul>
+<li><b>Compounding</b> moves money forward to get the FV.</li>
+<li><b>Discounting</b> moves money back to get the PV.</li>
+<li><b>i</b> = rate per period. <b>n</b> = number of periods. <b>PMT</b> = equal payment each period.</li>
+</ul>
+<table>
+<tr><th>Use when…</th><th>Formula</th><th>Example (5%, 3 years)</th></tr>
+<tr><td>One amount, find future value</td><td>FV = PV(1+i)<sup>n</sup></td><td>1,000 × 1.05³ = <b>1,157.63</b></td></tr>
+<tr><td>One amount, find present value</td><td>PV = FV ÷ (1+i)<sup>n</sup></td><td>1,000 ÷ 1.05³ = <b>863.84</b></td></tr>
+<tr><td>Equal payments, find future value (annuity)</td><td>FVA = PMT × [(1+i)<sup>n</sup> − 1] ÷ i</td><td>100 × (1.157625 − 1) ÷ 0.05 = <b>315.25</b></td></tr>
+<tr><td>Equal payments, find present value (loans, savings plans)</td><td>PVA = PMT × [1/i − 1/(i(1+i)<sup>n</sup>)]</td><td>100 × (20 − 17.2768) = <b>272.32</b></td></tr>
+<tr><td>Payments forever (perpetuity)</td><td>PV = PMT ÷ i</td><td>100 ÷ 0.05 = <b>2,000</b></td></tr>
+<tr><td>Compounding more than once a year</td><td>periodic rate = annual rate ÷ M; n = years × M</td><td>12% monthly: i = 1%, 3 yrs → n = 36</td></tr>
+<tr><td>True yearly rate with M compounding</td><td>EAR = (1 + I<sub>nom</sub>/M)<sup>M</sup> − 1</td><td>12% monthly: (1.01)¹² − 1 = <b>12.68%</b></td></tr>
+</table>
+<div class="tip"><b>Steps for any TVM question:</b>
+<ol>
+<li>Is it one amount (lump sum) or a series of equal payments (annuity)?</li>
+<li>Do they want the value today (PV) or later (FV)?</li>
+<li>Convert i and n to the same period (monthly, quarterly).</li>
+<li>Plug into the formula.</li>
+</ol>
+<b>Mixed (uneven) cash flows:</b> discount each one separately with PV = FV ÷ (1+i)<sup>n</sup>, then add them up.</div>
+<div class="trap">The sheet's EAR formula is missing the "− 1" at the end. (1.01)¹² = 1.1268, so you subtract 1 to get 12.68%.</div>
+<p class="small">Capital budgeting (payback, NPV, IRR) is Topic 6 and wasn't in these files, so it isn't covered here.</p>
+</section>
+
+<section id="ans">
+<h2>11. Answers: Practice Set 1 MCQ and remaining tutorial calculations</h2>
+<details><summary>Practice Set 1, Q1–10</summary>
+<table>
+<tr><th>Q</th><th>Ans</th><th>Why</th></tr>
+<tr><td>1</td><td>B</td><td>Goal = create value (wealth) for shareholders</td></tr>
+<tr><td>2</td><td>B</td><td>Cash flows rather than accounting profits</td></tr>
+<tr><td>3</td><td>C</td><td>FALSE: agency costs are borne by shareholders, not managers</td></tr>
+<tr><td>4</td><td>D</td><td>One owner means less available capital than a partnership</td></tr>
+<tr><td>5</td><td>B</td><td>600k − 400k − 120k = 80k</td></tr>
+<tr><td>6</td><td>D</td><td>Assets ↑, liabilities ↑, equity unchanged</td></tr>
+<tr><td>7</td><td>A</td><td>Retained earnings</td></tr>
+<tr><td>8</td><td>C</td><td>Company taxed on profit, then shareholders taxed on dividends</td></tr>
+<tr><td>9</td><td>A</td><td>Historical cost</td></tr>
+<tr><td>10</td><td>D</td><td>Depreciation expense in the income statement; accumulated depreciation in the balance sheet</td></tr>
+</table>
+<p><b>Q11(a), GreenTech's forms:</b></p>
+<ul>
+<li>Sole proprietorship (Louis alone): easy to set up / unlimited liability</li>
+<li>Partnership (Louis + Peter): more capital and skills / unlimited liability, possible conflicts</li>
+<li>Public listed corporation: limited liability, can raise funds publicly / double taxation, agency problems, costly regulation</li>
+</ul></details>
+<details><summary>Automobile Inc (T1W4 Q3)</summary>
+<p><b>Total assets</b> = cash 3,750 + receivables 8,000 + inventory 11,250 + (PPE 37,000 − accumulated depreciation 7,650) = <b>52,350</b></p>
+<p><b>Total liabilities</b> = 6,875 + 17,750 = <b>24,625</b></p>
+<p><b>Equity</b> = 15,625 + 12,100 = <b>27,725</b>. Check: 24,625 + 27,725 = 52,350 ✓</p></details>
+<details><summary>Balance sheet with missing retained earnings (T1W4 Q5)</summary>
+<ul>
+<li>Net fixed assets = 1,061,000 − 86,000 = 975,000</li>
+<li>Current assets = 66,000 + 63,800 + 30,000 = 159,800</li>
+<li>Other assets = 25,000</li>
+<li><b>Total assets = 1,159,800</b></li>
+<li>Liabilities = 52,500 + 11,000 + 210,000 = 273,500</li>
+<li>Retained earnings = 1,159,800 − 273,500 − 480,000 = <b>406,300</b> (the balancing figure)</li>
+</ul></details>
+<details><summary>Income statements (T1W5 Q6, Q7, Q8)</summary>
+<p><b>Q6:</b></p>
+<ul>
+<li>GP = 525,000 − 200,000 = 325,000</li>
+<li>EBIT = 325,000 − 62,000 − 8,000 = 255,000</li>
+<li>EBT = 255,000 − 12,000 = 243,000</li>
+<li><b>NI</b> = 243,000 − 97,200 = <b>145,800</b></li>
+</ul>
+<p><b>Q7 (Jason Electric):</b> ignore the balance sheet items (accumulated depreciation, inventories, receivables, payables, fixed assets, debt, shares, RE).</p>
+<ul>
+<li>GP = 550,000 − 320,000 = 230,000</li>
+<li>EBIT = 230,000 − 45,000 − 38,000 = 147,000</li>
+<li>EBT = 147,000 − 26,000 = 121,000</li>
+<li><b>NI</b> = 121,000 − 59,850 = <b>61,150</b></li>
+</ul>
+<p><b>Q8 (Twining's):</b></p>
+<ul>
+<li>GP = 1,578,600 − 896,770 = 681,830</li>
+<li>Operating expenses = 56,260 + 28,930 + 9,030 + 4,980 + 4,715 + 2,820 + 7,250 = 113,985</li>
+<li>EBIT = 567,845 (no interest)</li>
+<li><b>NI</b> = 567,845 − 102,000 = <b>465,845</b></li>
+<li><b>RE</b> = 337,000 + 465,845 − 37,000 = <b>765,845</b> (dividends go here, not in the income statement)</li>
+</ul></details>
+<p class="small">T1W4 Q4 (Union B) was skipped: its trial balance doesn't balance as printed (debits 535,750 vs credits 540,550), so check with your tutor whether an item is missing.</p>
+</section>
+
+<section id="traps">
+<h2>12. Common traps checklist</h2>
+<ul>
+<li>Accumulated depreciation given is <b>last year's</b>: add this year's depreciation.</li>
+<li>Dividends are <b>never</b> an expense; they go in the RE statement only.</li>
+<li>Interest goes <b>below</b> EBIT. Tax is calculated on <b>EBT</b>, not EBIT.</li>
+<li>The balance sheet uses <b>ending</b> RE.</li>
+<li>Headings: income statement and RE statement say "<b>For the year ended</b>"; the balance sheet says "<b>As at</b>".</li>
+<li>Current assets go least liquid first: Prepaid → Inventory → Receivables → Cash.</li>
+<li>Gross profit uses COGS only. Operating income also subtracts operating expenses.</li>
+<li>Quick ratio removes <b>inventory</b>. Cash coverage <b>adds back depreciation</b>.</li>
+<li>Higher debt ratio or equity multiplier means <b>more risk</b>. For days ratios, <b>lower is better</b>.</li>
+<li>Goal of the firm = <b>shareholder wealth / share price</b>, not profit.</li>
+</ul>
+</section>
+</main>
+</body>
+</html>

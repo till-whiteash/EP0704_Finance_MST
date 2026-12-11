@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP0704 Statement Templates</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dfe3e8;--bg:#fafbfc;--acc:#1f5fbf;--tint:#eef4fc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#14233b;color:#fff;padding:24px 20px}
+header h1{margin:0;font-size:24px}header p{margin:4px 0 0;color:#c9d6ea}
+nav{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);padding:8px 12px;overflow-x:auto;white-space:nowrap;z-index:5}
+nav a{margin-right:14px;color:var(--acc);font-weight:600;font-size:14px;text-decoration:none}
+main{max-width:940px;margin:0 auto;padding:18px}
+section{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 22px;margin:16px 0}
+h2{margin:0 0 8px;color:#14233b;font-size:21px}
+h3{margin:18px 0 6px;font-size:16.5px;border-top:1px solid var(--line);padding-top:12px}
+table{border-collapse:collapse;width:100%;margin:6px 0 12px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left;vertical-align:top}
+th{background:#f1f4f8}
+.f{background:var(--tint);border-left:4px solid var(--acc);padding:8px 12px;border-radius:4px;margin:8px 0;font-size:15px}
+.note{background:#fff8e6;border-left:4px solid #e0a100;padding:8px 12px;border-radius:4px;margin:8px 0;font-size:15px}
+.good{background:#eef8f0;border-left:4px solid #2e8b57;padding:8px 12px;border-radius:4px;margin:8px 0;font-size:15px}
+ul,ol{padding-left:22px;margin:6px 0}
+table.st{border-collapse:collapse;width:100%;max-width:760px;margin:10px 0 16px;font-size:15.5px}
+table.st td{border:0;padding:3px 12px}
+table.st td.n{width:120px;text-align:right;font-variant-numeric:tabular-nums}
+table.st td.nt{color:var(--mute);font-size:13.5px;font-style:italic;width:34%}
+table.st td.ttl{text-align:center;font-weight:700;padding-bottom:2px}
+table.st td.hd{font-weight:700;padding-top:8px}
+table.st td.h{font-weight:700;padding-top:8px}
+table.st td.ind{padding-left:30px}
+table.st td.su,table.st td.mu{border-bottom:1.5px solid #222}
+table.st td.md{border-bottom:4px double #222}
+.isreale{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.isreale div{flex:1 1 120px;background:var(--tint);border-radius:8px;padding:10px;text-align:center}
+.isreale b{display:block;font-size:22px;color:#14233b}
+details{margin:10px 0}summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.btn{display:inline-block;background:var(--acc);color:#fff;padding:6px 14px;border-radius:6px;text-decoration:none;font-weight:600;border:0;cursor:pointer;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-decoration:none;color:var(--ink)}
+.card:hover{border-color:var(--acc);box-shadow:0 2px 10px rgba(31,95,191,.12)}
+.card h3{border:0;margin:0 0 4px;padding:0;color:#14233b}
+.card p{margin:0;color:var(--mute);font-size:14.5px}
+.homebar{background:#0d1a2e;padding:6px 14px;font-size:13.5px}
+.homebar a{color:#9fc1ff;text-decoration:none;font-weight:600}
+@media print{nav,.homebar,.noprint{display:none}section{break-inside:avoid-page;border:0}details{display:block}details>*{display:block}}
+</style>
+</head>
+<body>
+<div class="homebar"><a href="index.html">← EP0704 home</a></div>
+<header><h1>EP0704 Statement Templates</h1><p>Fill-in templates for the income statement, retained earnings statement and balance sheet, in the two-column format, plus every tricky wording.</p></header>
+<nav><a href="#order">ISREALE</a><a href="#rules">Two columns</a><a href="#workings">Workings</a><a href="#is">Income statement</a><a href="#re">Retained earnings</a><a href="#bs">Balance sheet</a><a href="#worked">Worked example</a><a href="#sort">Where does it go?</a><a href="#practice">Practice</a><a href="#checklist">Checklist</a></nav>
+<main>
+
+<section id="order">
+<h2>The order: ISREALE</h2>
+<div class="isreale">
+<div><b>IS</b>Income statement<br><small>gives net income</small></div>
+<div><b>RE</b>Retained earnings<br><small>gives ending retained earnings</small></div>
+<div><b>A</b>Assets<br><small>non-current, then current (cash last)</small></div>
+<div><b>L</b>Liabilities<br><small>current, then long-term</small></div>
+<div><b>E</b>Equity<br><small>common stock + ending retained earnings</small></div>
+</div>
+<div class="f">Net income → added into retained earnings → <b>ending retained earnings</b> → shareholders' equity on the balance sheet. Check: <b>Assets = Liabilities + Equity</b>.</div>
+<p class="noprint"><button class="btn" onclick="window.print()">Print these templates</button></p>
+</section>
+
+<section id="rules">
+<h2>How to use the two columns</h2>
+<table>
+<tr><th>Sub list (left)</th><th>Main list (right)</th></tr>
+<tr><td>A <b>group</b> of items that get added together: operating expenses, current assets, current liabilities, common stock and retained earnings. Also cost minus accumulated depreciation.</td><td>A <b>single amount</b> (sales, cost of goods sold, interest, tax, dividends, long-term debt), every <b>total</b>, and every <b>result</b>.</td></tr>
+</table>
+<ul>
+<li>Underline the <b>last item</b> of a sub list, then write the group's <b>total</b> in the main list.</li>
+<li>Draw a <b>single line</b> in the main list wherever you add or subtract.</li>
+<li><b>Double underline</b> the final answers: net income, ending retained earnings, total assets, total liabilities and equity.</li>
+<li>Write <b>"Less:"</b> before anything you subtract and <b>"Add:"</b> before anything you add.</li>
+<li>No vertical column lines are needed. Write <b>big and clear</b>.</li>
+</ul>
+</section>
+
+<section id="workings">
+<h2>Workings template (do these first)</h2>
+<div class="f">
+<b>1. Depreciation (straight-line)</b> = (Cost − Salvage value) ÷ Useful life = ( ____ − ____ ) ÷ ____ = ______<br>
+<b>2. Accumulated depreciation (this year)</b> = Figure given at last year's date + Depreciation = ____ + ____ = ______<br>
+<b>3. Tax</b> = 17% × Profit before tax = 0.17 × ____ = ______<br>
+<b>4. Dividends</b> (if given per share) = Dividend per share × Number of shares = ____ × ____ = ______
+</div>
+</section>
+
+<section id="is">
+<h2>Template 1: Income statement</h2>
+<table class="st">
+<tr><td colspan="4" class="ttl">[Company name]</td></tr>
+<tr><td colspan="4" class="ttl">Income Statement for the year ended [date]</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td><td class="nt"></td></tr>
+<tr><td class="">Sales</td><td class="n"></td><td class="n">xxx</td><td class="nt">Given. Also: revenue, turnover, net sales, fees earned</td></tr>
+<tr><td class="">Less: Cost of goods sold</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">Also: cost of sales, purchases</td></tr>
+<tr><td class="">Gross profit</td><td class="n"></td><td class="n">xxx</td><td class="nt">Sales − cost of goods sold</td></tr>
+<tr><td class="h">Less: Operating expenses</td><td class="n"></td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Salaries and wages</td><td class="n">xxx</td><td class="n"></td><td class="nt">List every running cost in the sub list</td></tr>
+<tr><td class="ind">Rent expense</td><td class="n">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Utilities, insurance, advertising …</td><td class="n">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Depreciation expense</td><td class="n su">xxx</td><td class="n"></td><td class="nt">YOU calculate: (cost − salvage) ÷ life</td></tr>
+<tr><td class="">Total operating expenses</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">Total of the sub list moves across</td></tr>
+<tr><td class="">Operating profit (operating income)</td><td class="n"></td><td class="n">xxx</td><td class="nt">Gross profit − operating expenses</td></tr>
+<tr><td class="">Less: Interest expense</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">Kept separate, below operating profit</td></tr>
+<tr><td class="">Profit before tax</td><td class="n"></td><td class="n">xxx</td><td class="nt">Operating profit − interest</td></tr>
+<tr><td class="">Less: Tax (17% × profit before tax)</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">17% of profit before tax, not of sales</td></tr>
+<tr><td class="">Net income (net profit)</td><td class="n"></td><td class="n md">xxx</td><td class="nt">Double underline. Carry to the retained earnings statement</td></tr>
+</table>
+<div class="note"><b>Leave out:</b> dividends (retained earnings statement), accumulated depreciation, and anything payable, receivable, prepaid, inventory, cash, equipment, loans or common stock (balance sheet).</div>
+</section>
+
+<section id="re">
+<h2>Template 2: Statement of retained earnings</h2>
+<table class="st">
+<tr><td colspan="4" class="ttl">[Company name]</td></tr>
+<tr><td colspan="4" class="ttl">Statement of Retained Earnings for the year ended [date]</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td><td class="nt"></td></tr>
+<tr><td class="">Beginning retained earnings</td><td class="n"></td><td class="n">xxx</td><td class="nt">Given (use 0 if none)</td></tr>
+<tr><td class="">Add: Net income</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">From the income statement</td></tr>
+<tr><td class=""></td><td class="n"></td><td class="n">xxx</td><td class="nt">Subtotal</td></tr>
+<tr><td class="">Less: Dividends</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">Dividends DECLARED. Only place dividends go</td></tr>
+<tr><td class="">Ending retained earnings</td><td class="n"></td><td class="n md">xxx</td><td class="nt">Double underline. Carry to the balance sheet</td></tr>
+</table>
+<div class="note">Ending retained earnings = Beginning retained earnings + Net income − Dividends. Common stock is <b>never</b> added in here.</div>
+</section>
+
+<section id="bs">
+<h2>Template 3: Balance sheet (statement of financial position)</h2>
+<table class="st">
+<tr><td colspan="4" class="ttl">[Company name]</td></tr>
+<tr><td colspan="4" class="ttl">Balance Sheet (Statement of Financial Position) as at [date]</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td><td class="nt"></td></tr>
+<tr><td class="h">Non-current assets</td><td class="n"></td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Plant and equipment</td><td class="n">xxx</td><td class="n"></td><td class="nt">At cost</td></tr>
+<tr><td class="ind">Less: Accumulated depreciation</td><td class="n su">xxx</td><td class="n"></td><td class="nt">Given figure + this year's depreciation</td></tr>
+<tr><td class="">Net plant and equipment</td><td class="n"></td><td class="n">xxx</td><td class="nt"></td></tr>
+<tr><td class="h">Current assets</td><td class="n"></td><td class="n"></td><td class="nt">Least liquid first, cash last</td></tr>
+<tr><td class="ind">Prepaid expenses</td><td class="n">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Inventory</td><td class="n">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Accounts receivable</td><td class="n">xxx</td><td class="n"></td><td class="nt">Less any allowance for doubtful debts</td></tr>
+<tr><td class="ind">Cash</td><td class="n su">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="">Total current assets</td><td class="n"></td><td class="n mu">xxx</td><td class="nt"></td></tr>
+<tr><td class="">Total assets</td><td class="n"></td><td class="n md">xxx</td><td class="nt">Double underline</td></tr>
+<tr><td class="">&nbsp;</td><td class="n"></td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="h">Current liabilities</td><td class="n"></td><td class="n"></td><td class="nt">Due within one year</td></tr>
+<tr><td class="ind">Accounts payable</td><td class="n">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Short-term debt</td><td class="n su">xxx</td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="">Total current liabilities</td><td class="n"></td><td class="n">xxx</td><td class="nt"></td></tr>
+<tr><td class="">Long-term debt</td><td class="n"></td><td class="n mu">xxx</td><td class="nt">Due after one year</td></tr>
+<tr><td class="">Total liabilities</td><td class="n"></td><td class="n">xxx</td><td class="nt"></td></tr>
+<tr><td class="h">Shareholders' equity</td><td class="n"></td><td class="n"></td><td class="nt"></td></tr>
+<tr><td class="ind">Common stock</td><td class="n">xxx</td><td class="n"></td><td class="nt">Share capital</td></tr>
+<tr><td class="ind">Retained earnings</td><td class="n su">xxx</td><td class="n"></td><td class="nt">ENDING figure from the retained earnings statement</td></tr>
+<tr><td class="">Total shareholders' equity</td><td class="n"></td><td class="n mu">xxx</td><td class="nt"></td></tr>
+<tr><td class="">Total liabilities and shareholders' equity</td><td class="n"></td><td class="n md">xxx</td><td class="nt">Must equal total assets</td></tr>
+</table>
+<div class="note"><b>If it doesn't balance, check:</b> (1) this year's depreciation added to accumulated depreciation, (2) ENDING retained earnings used, (3) no income statement items or dividends included, (4) every asset and liability used exactly once, (5) tax and net income correct.</div>
+</section>
+
+<section id="worked">
+<h2>Worked example: MST Practice Set 1, Question 12 (TruckRent Ltd)</h2>
+<div class="f"><b>Workings:</b> Depreciation = (650,000 − 10,000) ÷ 10 = <b>64,000</b>. Accumulated depreciation = 211,000 + 64,000 = <b>275,000</b>. Tax = 17% × 674,000 = <b>114,580</b>.</div>
+<h3>(a) Income statement</h3><table class="st">
+<tr><td colspan="3" class="ttl">TruckRent Ltd</td></tr>
+<tr><td colspan="3" class="ttl">Income Statement for the year ended 31 December 2024</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td></tr>
+<tr><td class="">Sales</td><td class="n"></td><td class="n">1,500,000</td></tr>
+<tr><td class="">Less: Cost of goods sold</td><td class="n"></td><td class="n mu">400,000</td></tr>
+<tr><td class="">Gross profit</td><td class="n"></td><td class="n">1,100,000</td></tr>
+<tr><td class="h">Less: Operating expenses</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Salaries and wages</td><td class="n">200,000</td><td class="n"></td></tr>
+<tr><td class="ind">Rent expense</td><td class="n">70,000</td><td class="n"></td></tr>
+<tr><td class="ind">Utilities expense</td><td class="n">25,000</td><td class="n"></td></tr>
+<tr><td class="ind">Insurance expense</td><td class="n">7,000</td><td class="n"></td></tr>
+<tr><td class="ind">Selling and administrative expense</td><td class="n">20,000</td><td class="n"></td></tr>
+<tr><td class="ind">Depreciation expense</td><td class="n su">64,000</td><td class="n"></td></tr>
+<tr><td class="">Total operating expenses</td><td class="n"></td><td class="n mu">386,000</td></tr>
+<tr><td class="">Operating profit</td><td class="n"></td><td class="n">714,000</td></tr>
+<tr><td class="">Less: Interest expense</td><td class="n"></td><td class="n mu">40,000</td></tr>
+<tr><td class="">Profit before tax</td><td class="n"></td><td class="n">674,000</td></tr>
+<tr><td class="">Less: Tax (17% × 674,000)</td><td class="n"></td><td class="n mu">114,580</td></tr>
+<tr><td class="">Net income</td><td class="n"></td><td class="n md">559,420</td></tr>
+</table>
+<h3>(b) Statement of retained earnings</h3><table class="st">
+<tr><td colspan="3" class="ttl">TruckRent Ltd</td></tr>
+<tr><td colspan="3" class="ttl">Statement of Retained Earnings for the year ended 31 December 2024</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td></tr>
+<tr><td class="">Beginning retained earnings</td><td class="n"></td><td class="n">350,000</td></tr>
+<tr><td class="">Add: Net income</td><td class="n"></td><td class="n mu">559,420</td></tr>
+<tr><td class=""></td><td class="n"></td><td class="n">909,420</td></tr>
+<tr><td class="">Less: Dividends paid</td><td class="n"></td><td class="n mu">65,000</td></tr>
+<tr><td class="">Ending retained earnings</td><td class="n"></td><td class="n md">844,420</td></tr>
+</table>
+<h3>(c) Balance sheet</h3><table class="st">
+<tr><td colspan="3" class="ttl">TruckRent Ltd</td></tr>
+<tr><td colspan="3" class="ttl">Balance Sheet as at 31 December 2024</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td></tr>
+<tr><td class="h">Non-current assets</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Plant and equipment</td><td class="n">650,000</td><td class="n"></td></tr>
+<tr><td class="ind">Less: Accumulated depreciation</td><td class="n su">275,000</td><td class="n"></td></tr>
+<tr><td class="">Net plant and equipment</td><td class="n"></td><td class="n">375,000</td></tr>
+<tr><td class="h">Current assets</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Prepaid expenses</td><td class="n">25,000</td><td class="n"></td></tr>
+<tr><td class="ind">Inventory</td><td class="n">450,000</td><td class="n"></td></tr>
+<tr><td class="ind">Accounts receivable</td><td class="n">300,000</td><td class="n"></td></tr>
+<tr><td class="ind">Cash</td><td class="n su">25,420</td><td class="n"></td></tr>
+<tr><td class="">Total current assets</td><td class="n"></td><td class="n mu">800,420</td></tr>
+<tr><td class="">Total assets</td><td class="n"></td><td class="n md">1,175,420</td></tr>
+<tr><td class="">&nbsp;</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="h">Current liabilities</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Accounts payable</td><td class="n">76,000</td><td class="n"></td></tr>
+<tr><td class="ind">Short-term debt</td><td class="n su">100,000</td><td class="n"></td></tr>
+<tr><td class="">Total current liabilities</td><td class="n"></td><td class="n">176,000</td></tr>
+<tr><td class="">Long-term debt</td><td class="n"></td><td class="n mu">110,000</td></tr>
+<tr><td class="">Total liabilities</td><td class="n"></td><td class="n">286,000</td></tr>
+<tr><td class="h">Shareholders' equity</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Common stock</td><td class="n">45,000</td><td class="n"></td></tr>
+<tr><td class="ind">Retained earnings</td><td class="n su">844,420</td><td class="n"></td></tr>
+<tr><td class="">Total shareholders' equity</td><td class="n"></td><td class="n mu">889,420</td></tr>
+<tr><td class="">Total liabilities and shareholders' equity</td><td class="n"></td><td class="n md">1,175,420</td></tr>
+</table>
+<p>Check: 1,175,420 = 1,175,420 ✓</p>
+</section>
+
+<section id="sort">
+<h2>Where does it go? Sorting guide</h2>
+<table>
+<tr><th>Last word or clue</th><th>Goes to</th></tr>
+<tr><td><b>expense</b>, cost, tax, interest, sales, revenue, fees earned</td><td>Income statement</td></tr>
+<tr><td><b>dividends</b> paid or declared, beginning retained earnings</td><td>Statement of retained earnings</td></tr>
+<tr><td><b>prepaid</b>, <b>receivable</b>, debtors, inventory, stock, cash, equipment, buildings, <b>accumulated</b> depreciation (minus), goodwill</td><td>Balance sheet: asset</td></tr>
+<tr><td><b>payable</b>, creditors, <b>accrued</b>, <b>unearned</b> / received in advance, loan, debt, overdraft, mortgage, debentures</td><td>Balance sheet: liability</td></tr>
+<tr><td>common stock, <b>share</b> capital, capital, share premium, ending retained earnings</td><td>Balance sheet: equity</td></tr>
+</table>
+
+<h3>Assets: other names</h3>
+<table>
+<tr><th>Item</th><th>You might see</th></tr>
+<tr><td>Plant and equipment</td><td>Plant, property and equipment; gross fixed assets; plant and machinery; equipment</td></tr>
+<tr><td>Buildings</td><td>Premises, property, land and buildings (land is never depreciated)</td></tr>
+<tr><td>Motor vehicles</td><td>Car, van, trucks, fleet</td></tr>
+<tr><td>Accumulated depreciation (minus)</td><td>Provision for depreciation</td></tr>
+<tr><td>Net plant and equipment</td><td>Net book value, carrying amount, written-down value, net fixed assets</td></tr>
+<tr><td>Prepaid expenses</td><td>Prepayments, prepaid rent, prepaid insurance, rent paid in advance</td></tr>
+<tr><td>Inventory</td><td>Inventories, stock, closing stock, merchandise, goods for resale</td></tr>
+<tr><td>Accounts receivable</td><td>Trade receivables, receivables, debtors, trade debtors</td></tr>
+<tr><td>Allowance for uncollectible accounts (minus)</td><td>Allowance for doubtful debts, provision for bad debts</td></tr>
+<tr><td>Cash</td><td>Cash at bank, cash in hand, bank, petty cash, cash and cash equivalents</td></tr>
+<tr><td>Intangible assets</td><td>Goodwill, patents, trademarks, copyrights, licences</td></tr>
+</table>
+
+<h3>Liabilities: other names</h3>
+<table>
+<tr><th>Item</th><th>You might see</th></tr>
+<tr><td>Accounts payable</td><td>Trade payables, payables, creditors, trade creditors</td></tr>
+<tr><td>Short-term debt</td><td>Short-term loan, notes payable, short-term notes payable, bank overdraft</td></tr>
+<tr><td>Accrued expenses</td><td>Accruals, salaries payable, wages payable, accrued wages, interest payable</td></tr>
+<tr><td>Tax payable</td><td>Income tax payable</td></tr>
+<tr><td>Dividends payable</td><td>Dividends declared but not yet paid</td></tr>
+<tr><td>Unearned revenue</td><td>Deferred revenue, revenue received in advance, customer deposits</td></tr>
+<tr><td>Long-term debt</td><td>Long-term loan, bank loan, borrowings, mortgage, bonds, debentures</td></tr>
+</table>
+
+<h3>Equity: other names</h3>
+<table>
+<tr><th>Item</th><th>You might see</th></tr>
+<tr><td>Common stock</td><td>Share capital, ordinary shares, common shares, issued capital, paid-up capital, capital (sole trader)</td></tr>
+<tr><td>Share premium</td><td>Additional paid-in capital</td></tr>
+<tr><td>Retained earnings</td><td>Retained profits, accumulated profits, reserves</td></tr>
+<tr><td>Drawings (minus)</td><td>Owner's withdrawals (sole trader)</td></tr>
+</table>
+
+<h3>Income statement: other names</h3>
+<table>
+<tr><th>Item</th><th>You might see</th></tr>
+<tr><td>Sales</td><td>Revenue, net sales, turnover, consulting revenue, fees earned, service revenue</td></tr>
+<tr><td>Cost of goods sold</td><td>Cost of sales, cost of revenue, purchases</td></tr>
+<tr><td>Operating expenses</td><td>Salaries, wages, rent, utilities, insurance, advertising, selling and administrative (SG&amp;A), motor and travel expenses, supplies, depreciation, amortisation, bad debts expense</td></tr>
+<tr><td>Interest expense</td><td>Interest, finance costs, borrowing costs, interest on loan or debentures</td></tr>
+<tr><td>Tax</td><td>Income tax, tax expense, taxation (or "tax rate of 17%": you calculate it)</td></tr>
+<tr><td>Operating profit</td><td>Operating income, earnings before interest and tax (EBIT)</td></tr>
+<tr><td>Profit before tax</td><td>Earnings before tax (EBT), pre-tax income</td></tr>
+<tr><td>Net income</td><td>Net profit, profit after tax, earnings, earnings available for common stockholders</td></tr>
+</table>
+
+<h3>Look-alike pairs</h3>
+<table>
+<tr><th>Income statement</th><th>Balance sheet</th><th>Retained earnings statement</th></tr>
+<tr><td>Depreciation expense</td><td>Accumulated depreciation (minus from assets)</td><td></td></tr>
+<tr><td>Salaries expense</td><td>Salaries payable (liability)</td><td></td></tr>
+<tr><td>Rent expense</td><td>Prepaid rent (asset)</td><td></td></tr>
+<tr><td>Interest expense</td><td>Interest payable (liability)</td><td></td></tr>
+<tr><td>Tax expense</td><td>Tax payable (liability)</td><td></td></tr>
+<tr><td>Sales</td><td>Unearned revenue (liability)</td><td></td></tr>
+<tr><td></td><td>Dividends payable (liability)</td><td>Dividends paid / declared</td></tr>
+</table>
+
+<h3>Question wording</h3>
+<table>
+<tr><th>They write</th><th>They mean</th></tr>
+<tr><td>Statement of comprehensive income, profit and loss statement</td><td>Income statement</td></tr>
+<tr><td>Statement of financial position</td><td>Balance sheet</td></tr>
+<tr><td>"For the year ended …"</td><td>Title for the income statement and retained earnings statement</td></tr>
+<tr><td>"As at …" / "as of …"</td><td>Title for the balance sheet</td></tr>
+<tr><td>Salvage value, residual value, scrap value</td><td>Subtract from cost before dividing by life</td></tr>
+<tr><td>Useful life, "depreciated over 10 years"</td><td>The number to divide by</td></tr>
+<tr><td>"Retained earnings at the end of last year"</td><td>Beginning retained earnings for this year</td></tr>
+<tr><td>Trial balance</td><td>A mixed list: sort every item yourself</td></tr>
+</table>
+</section>
+
+<section id="practice">
+<h2>Practice: balance sheet with tricky wordings (Harbour Bakes Pte Ltd)</h2>
+<p>Prepare the <b>statement of financial position as at 31 December 2025</b>.</p>
+<table>
+<tr><th>Item</th><th>$</th></tr>
+<tr><td>Land and buildings</td><td>200,000</td></tr>
+<tr><td>Plant and machinery (cost)</td><td>120,000</td></tr>
+<tr><td>Provision for depreciation on plant and machinery, as at 31 December 2024</td><td>30,000</td></tr>
+<tr><td>Goodwill</td><td>25,000</td></tr>
+<tr><td>Stock</td><td>18,000</td></tr>
+<tr><td>Trade debtors</td><td>22,000</td></tr>
+<tr><td>Allowance for doubtful debts</td><td>2,000</td></tr>
+<tr><td>Prepayments</td><td>3,000</td></tr>
+<tr><td>Cash at bank</td><td>14,500</td></tr>
+<tr><td>Petty cash</td><td>500</td></tr>
+<tr><td>Trade creditors</td><td>16,000</td></tr>
+<tr><td>Accrued wages</td><td>2,500</td></tr>
+<tr><td>Bank overdraft</td><td>5,000</td></tr>
+<tr><td>Income tax payable</td><td>6,000</td></tr>
+<tr><td>Customer deposits received in advance</td><td>3,000</td></tr>
+<tr><td>Debentures (repayable 2030)</td><td>60,000</td></tr>
+<tr><td>Mortgage loan</td><td>80,000</td></tr>
+<tr><td>Share capital</td><td>150,000</td></tr>
+<tr><td>Share premium</td><td>20,000</td></tr>
+<tr><td>Sales revenue</td><td>420,000</td></tr>
+<tr><td>Wages expense</td><td>95,000</td></tr>
+<tr><td>Interest on debentures</td><td>4,800</td></tr>
+</table>
+<p><b>Additional information:</b></p>
+<ol>
+<li>Retained profits on 1 January 2025 were $7,500.</li>
+<li>Net profit after tax for 2025 was $15,000.</li>
+<li>Dividends of $10,000 were declared during the year, of which $4,000 had not yet been paid at 31 December 2025.</li>
+<li>Plant and machinery is depreciated straight-line over 10 years with no residual value. Land and buildings are not depreciated.</li>
+</ol>
+<details>
+<summary>Show the answer</summary>
+<div class="f"><b>Workings:</b><br>
+Depreciation = (120,000 − 0) ÷ 10 = 12,000; accumulated depreciation = 30,000 + 12,000 = <b>42,000</b><br>
+Net trade debtors = 22,000 − 2,000 = <b>20,000</b>; cash = 14,500 + 500 = <b>15,000</b><br>
+Ending retained profits = 7,500 + 15,000 − 10,000 (all dividends <b>declared</b>) = <b>12,500</b><br>
+Unpaid dividends of 4,000 = <b>dividends payable</b> (current liability)</div>
+<table class="st">
+<tr><td colspan="3" class="ttl">Harbour Bakes Pte Ltd</td></tr>
+<tr><td colspan="3" class="ttl">Statement of Financial Position as at 31 December 2025</td></tr>
+<tr><td></td><td class="n hd">Sub list</td><td class="n hd">Main list</td></tr>
+<tr><td class="h">Non-current assets</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Land and buildings</td><td class="n"></td><td class="n">200,000</td></tr>
+<tr><td class="ind">Plant and machinery</td><td class="n">120,000</td><td class="n"></td></tr>
+<tr><td class="ind">Less: Accumulated depreciation (30,000 + 12,000)</td><td class="n su">42,000</td><td class="n"></td></tr>
+<tr><td class="ind">Net plant and machinery</td><td class="n"></td><td class="n mu">78,000</td></tr>
+<tr><td class="">Total non-current assets</td><td class="n"></td><td class="n">278,000</td></tr>
+<tr><td class="h">Current assets</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Prepayments</td><td class="n">3,000</td><td class="n"></td></tr>
+<tr><td class="ind">Inventory (stock)</td><td class="n">18,000</td><td class="n"></td></tr>
+<tr><td class="ind">Net trade debtors (22,000 − 2,000)</td><td class="n">20,000</td><td class="n"></td></tr>
+<tr><td class="ind">Cash (14,500 + 500)</td><td class="n su">15,000</td><td class="n"></td></tr>
+<tr><td class="">Total current assets</td><td class="n"></td><td class="n">56,000</td></tr>
+<tr><td class="">Intangible assets: Goodwill</td><td class="n"></td><td class="n mu">25,000</td></tr>
+<tr><td class="">Total assets</td><td class="n"></td><td class="n md">359,000</td></tr>
+<tr><td class="">&nbsp;</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="h">Current liabilities</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Trade creditors</td><td class="n">16,000</td><td class="n"></td></tr>
+<tr><td class="ind">Accrued wages</td><td class="n">2,500</td><td class="n"></td></tr>
+<tr><td class="ind">Bank overdraft</td><td class="n">5,000</td><td class="n"></td></tr>
+<tr><td class="ind">Income tax payable</td><td class="n">6,000</td><td class="n"></td></tr>
+<tr><td class="ind">Dividends payable</td><td class="n">4,000</td><td class="n"></td></tr>
+<tr><td class="ind">Customer deposits received in advance</td><td class="n su">3,000</td><td class="n"></td></tr>
+<tr><td class="">Total current liabilities</td><td class="n"></td><td class="n">36,500</td></tr>
+<tr><td class="h">Long-term liabilities</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Debentures</td><td class="n">60,000</td><td class="n"></td></tr>
+<tr><td class="ind">Mortgage loan</td><td class="n su">80,000</td><td class="n"></td></tr>
+<tr><td class="">Total long-term liabilities</td><td class="n"></td><td class="n mu">140,000</td></tr>
+<tr><td class="">Total liabilities</td><td class="n"></td><td class="n">176,500</td></tr>
+<tr><td class="h">Shareholders' equity</td><td class="n"></td><td class="n"></td></tr>
+<tr><td class="ind">Share capital</td><td class="n">150,000</td><td class="n"></td></tr>
+<tr><td class="ind">Share premium</td><td class="n">20,000</td><td class="n"></td></tr>
+<tr><td class="ind">Retained profits (7,500 + 15,000 − 10,000)</td><td class="n su">12,500</td><td class="n"></td></tr>
+<tr><td class="">Total shareholders' equity</td><td class="n"></td><td class="n mu">182,500</td></tr>
+<tr><td class="">Total liabilities and shareholders' equity</td><td class="n"></td><td class="n md">359,000</td></tr>
+</table>
+<p>Check: 359,000 = 359,000 ✓</p>
+<div class="note"><b>Traps:</b> provision for depreciation = accumulated depreciation (add this year's); land is not depreciated; "stock" = inventory; debtors are assets and creditors are liabilities; "received in advance" is a liability; bank overdraft is a current liability; subtract all dividends declared; sales, wages expense and interest are distractors already inside net profit.</div>
+</details>
+</section>
+
+<section id="checklist">
+<h2>Question 12 checklist</h2>
+<ol>
+<li><b>Sort</b> every item: IS, RE, A, L or E. Cross out what doesn't belong.</li>
+<li><b>Workings:</b> depreciation, accumulated depreciation, tax.</li>
+<li><b>(a) Income statement:</b> sales → gross profit → operating profit → profit before tax → net income.</li>
+<li><b>(b) Retained earnings:</b> beginning + net income − dividends = ending.</li>
+<li><b>(c) Balance sheet:</b> assets = liabilities + common stock + ending retained earnings. Check it balances.</li>
+<li><b>(d) Theory:</b> usually about retained earnings (high dividend payout, past losses, reinvesting, paying dividends).</li>
+<li>Full <b>titles</b> on every statement, "Less:" on every deduction, <b>double underline</b> every final answer.</li>
+</ol>
+</section>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EP0704 Written MST Practice</title>
+<style>
+:root{--ink:#1c2430;--mute:#5b6675;--line:#dfe3e8;--bg:#f6f7f9;--acc:#1f5fbf;--good:#17804a;--bad:#b3261e;--tint:#eef4fc}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+header{background:#14233b;color:#fff;padding:20px}
+header h1{margin:0;font-size:23px}
+header p{margin:4px 0 0;color:#c9d6ea;font-size:14.5px}
+#bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.mode{border:1px solid var(--line);background:#fff;border-radius:18px;padding:6px 13px;font-size:14px;cursor:pointer;font-weight:600;color:var(--ink)}
+.mode.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+#score{margin-left:auto;font-weight:700;font-size:14.5px}
+main{max-width:940px;margin:0 auto;padding:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:14px 0}
+.qh{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.qh b{font-size:16.5px}
+.tag{font-size:12px;color:var(--mute);background:#f1f4f8;border-radius:10px;padding:2px 8px;white-space:nowrap}
+table{border-collapse:collapse;width:100%;margin:8px 0 12px;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:middle}
+th{background:#f1f4f8}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.key td{font-weight:700}
+input.num{width:130px;padding:4px 6px;border:1px solid #b9c2cd;border-radius:5px;font:inherit;text-align:right}
+input.num.ok{border-color:var(--good);background:#eaf7ef}
+input.num.no{border-color:var(--bad);background:#fdeeee}
+textarea{width:100%;min-height:90px;padding:8px;border:1px solid #b9c2cd;border-radius:6px;font:inherit;resize:vertical}
+.part{margin:10px 0 14px}
+.part label{display:block;font-weight:600;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0}
+.row span.l{min-width:250px}
+.fb{font-size:13.5px;font-weight:600}
+.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:6px;padding:6px 14px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer}
+.btn.go{background:var(--acc);color:#fff}
+.work{background:var(--tint);border-left:4px solid var(--acc);border-radius:4px;padding:10px 14px;margin-top:12px}
+.work h4{margin:6px 0}
+.model{background:#f4fbf6;border-left:4px solid var(--good);border-radius:4px;padding:10px 14px;margin-top:10px}
+.pts label{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:3px 0;cursor:pointer}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:7px 10px;margin:6px 0;cursor:pointer}
+.opt.ok{border-color:var(--good);background:#eaf7ef}.opt.no{border-color:var(--bad);background:#fdeeee}
+.hint{font-size:13.5px;color:var(--mute)}
+.data td{padding:3px 8px}
+.sec{font-size:19px;margin:24px 0 4px;color:#14233b}
+.tip{background:#fff8e6;border-left:4px solid #e0a100;padding:8px 12px;border-radius:4px;font-size:14.5px;margin:8px 0}
+</style>
+</head>
+<body>
+<div class="homebar" style="background:#0d1a2e;padding:6px 14px;font:600 13.5px system-ui,sans-serif"><a href="index.html" style="color:#9fc1ff;text-decoration:none">← EP0704 home</a> &nbsp; <a href="templates.html" style="color:#9fc1ff;text-decoration:none">Templates</a></div>
+<header>
+  <h1>EP0704 Written MST Practice</h1>
+  <p>Practise it like the written paper. Fill in full statements, write your theory answers and mark them against model answers, and show your working. Calculations get new numbers every time you redo them.</p>
+</header>
+<div id="bar">
+  <button class="mode on" data-m="paper">Full mock paper</button>
+  <button class="mode" data-m="q12">Q12: prepare statements</button>
+  <button class="mode" data-m="written">Written theory (Q11 style)</button>
+  <button class="mode" data-m="calc">Calculations</button>
+  <button class="mode" data-m="ratios">Ratios & DuPont</button>
+  <button class="mode" data-m="tvm">TVM (Topic 5)</button>
+  <button class="mode" data-m="mcq">MCQ only</button>
+  <button class="btn go" id="newset" type="button">↻ New set</button>
+  <span id="score"></span>
+</div>
+<main id="app"></main>
+<script>
+"use strict";
+// ---------- helpers ----------
+const R=(a,b,s=1)=>a+s*Math.floor(Math.random()*(Math.floor((b-a)/s)+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const r2=x=>Math.round(x*100)/100;
+const m=x=>(x<0?"(":"")+Math.abs(Math.round(x*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+(x<0?")":"");
+const d=x=>"$"+m(x);
+const p1=x=>(Math.round(x*10)/10).toFixed(1)+"%";
+function parseNum(s){if(s==null)return NaN;s=String(s).trim();if(!s)return NaN;let neg=/^\(.*\)$/.test(s)||/^-/.test(s);s=s.replace(/[$,%\s()x×]/g,"").replace(/^-/,"");const v=parseFloat(s);return isNaN(v)?NaN:(neg?-v:v)}
+// kind: money (±1 or 0.1%), ratio (±0.01 or 0.5%), pct (±0.1), days (±0.5)
+function close(u,a,k){if(isNaN(u))return false;const e=Math.abs(u-a);
+  if(k==="ratio")return e<=Math.max(0.011,Math.abs(a)*0.005);
+  if(k==="pct")return e<=Math.max(0.11,Math.abs(a)*0.005);
+  if(k==="days")return e<=Math.max(0.6,Math.abs(a)*0.005);
+  return e<=Math.max(1.01,Math.abs(a)*0.001)}
+const unitHint={money:"$",ratio:"times / 2 d.p.",pct:"% (1 d.p.)",days:"days (1 d.p.)"};
+const T={1:"T1 Intro to FM",2:"T2 Accounting basics",3:"T3 Financial statements",4:"T4 Ratio analysis",5:"T5 Time value of money"};
+
+// ---------- MCQ bank (first option is correct) ----------
+const MCQ=[
+[1,"The primary financial goal of a company is to","maximise shareholders' wealth (the share price)","maximise accounting profit","maximise market share","minimise taxes paid","Wealth maximisation considers cash flows, timing and risk. Profit, market share and tax are not the goal."],
+[1,"Which is NOT a reason profit maximisation can conflict with wealth maximisation?","Profit always includes the effect of dividends","Profit ignores the timing of returns","Profit ignores risk","Profit is not the same as cash flow","The three reasons are cash flows, timing and risk. Dividends are not part of profit at all."],
+[1,"Which business form gives its owners limited liability?","Corporation","Sole proprietorship","General partnership","All of the above","Only a corporation is a separate legal entity, so owners can lose only what they invested."],
+[1,"\"Double taxation\" means","the company is taxed on its profit and shareholders are taxed again on dividends","shareholders pay tax twice a year","the company pays tax on shares it sells","both partners pay tax on the same profit","The profit is taxed at company level, then again when paid out as dividends."],
+[1,"The root cause of the agency problem is","conflicting goals between managers and shareholders","managers being paid too little","shareholders managing the company directly","too much government regulation","Ownership is separated from control, so agents (managers) may pursue their own interests."],
+[1,"Who ultimately bears agency costs?","Shareholders","Managers","Customers","The government","Monitoring and incentive costs reduce the firm's value, which belongs to shareholders."],
+[1,"Issuing new shares to raise money for expansion is a","financing decision","investment decision","short-term cash planning decision","dividend-only decision","Raising funds (debt vs equity) is the financing decision."],
+[1,"Buying a new machine to increase capacity is a(n)","investment decision","financing decision","working capital decision","agency decision","Choosing which assets or projects to invest in is the investment decision."],
+[2,"Accounting is the process of","identifying, measuring and communicating economic information","recording only cash transactions","preparing tax returns","forecasting share prices","These are the three roles of accounting."],
+[2,"Management accounting differs from financial accounting because it","is prepared for internal users and has no required format","must follow accounting standards","is published for investors","only covers past results","Financial accounting is external and regulated. Management accounting is internal and flexible."],
+[2,"A business has assets of $80,000 and capital of $50,000. Its liabilities are","$30,000","$130,000","$50,000","$80,000","Liabilities = Assets − Capital = 80,000 − 50,000."],
+[2,"Receiving $2,000 from a credit customer (debtor) will","leave total assets unchanged","increase total assets","increase liabilities","increase equity","Cash goes up and receivables go down by the same amount."],
+[2,"Which is an intangible asset?","Patent","Inventory","Delivery van","Accounts receivable","Intangible assets have no physical form: patents, goodwill, copyrights."],
+[3,"A company buys equipment using a short-term bank loan. The effect is","assets ↑, liabilities ↑, equity unchanged","assets ↑, equity ↑","assets unchanged, liabilities ↑","assets ↓, liabilities ↑","Both sides of the equation rise by the same amount."],
+[3,"Where does depreciation appear?","Expense in the income statement and accumulated depreciation in the balance sheet","Only the balance sheet","Only the income statement","In the retained earnings statement","The yearly expense hits profit, and the running total reduces the asset."],
+[3,"Dividends paid to shareholders are shown in the","statement of retained earnings","income statement as an expense","balance sheet as a liability once paid","income statement below tax","Dividends are a distribution of profit, not an expense."],
+[3,"Accrual accounting records revenue when it is","earned, regardless of when cash is received","received in cash","invoiced and paid","approved by shareholders","Revenue is recorded when earned, and expenses when incurred."],
+[3,"The balance sheet records assets at","historical cost","market value","replacement value","sales price","This is why book value can differ from market value."],
+[3,"In the balance sheet, which current asset is listed LAST?","Cash","Inventory","Prepaid expenses","Accounts receivable","Current assets go least liquid first, and cash is always last."],
+[3,"Sales $400,000, COGS $250,000, operating expenses $90,000. Gross profit is","$150,000","$60,000","$310,000","$400,000","Gross profit = Sales − COGS only."],
+[3,"Net income is linked to the balance sheet through","retained earnings","total liabilities","cash only","common stock","Ending RE = Beginning RE + NI − Dividends, which goes into equity."],
+[3,"Which would cause a decrease in net income?","An increase in operating expenses","A decrease in interest expense","An increase in sales","An increase in liabilities","Higher expenses reduce profit. Liabilities don't directly affect profit."],
+[3,"Buying equipment for cash immediately","reduces cash but does not change profit","reduces profit","increases profit","has no effect on cash","It's an asset swap. Profit is only affected later, through depreciation."],
+[4,"The quick ratio excludes which item from current assets?","Inventory","Cash","Accounts receivable","Accounts payable","Inventory is the least liquid current asset."],
+[4,"A rising debt ratio generally means","higher financial risk","better liquidity","faster inventory turnover","higher profit margin","More assets are financed by debt, so there are more fixed obligations."],
+[4,"Cash coverage ratio =","(EBIT + Depreciation) ÷ Interest","EBIT ÷ Interest","Net income ÷ Interest","Cash ÷ Current liabilities","Depreciation is added back because it's non-cash."],
+[4,"For days' sales in receivables, a LOWER number means","customers pay faster","weaker credit control","more bad debts","slower inventory sales","Fewer days to collect means stronger cash flow."],
+[4,"In DuPont analysis, which component reflects financial risk?","Equity multiplier","Profit margin","Asset turnover","Sales","The equity multiplier (Total assets ÷ Equity) measures leverage."],
+[4,"A common-size income statement expresses each item as a % of","sales","total assets","net income","equity","On the balance sheet the base is total assets."],
+[4,"A retailer shows very high inventory turnover only in December. This illustrates","seasonal distortion","inflation effects","different accounting practices","industry averages","Ratios taken at one point in time may not reflect the whole year."],
+[4,"Market value ratios are","excluded from the syllabus","one of the 4 tested groups","the same as profitability ratios","used for liquidity","There are 5 groups; market value ratios aren't examined."],
+[5,"$1 today is worth more than $1 in a year mainly because","it can be invested to earn a return","prices always fall","banks charge fees","taxes rise","This is the time value of money: earlier cash can earn interest."],
+[5,"A perpetuity paying $500 a year at 8% is worth today","$6,250","$540","$4,000","$500","PV = PMT ÷ i = 500 ÷ 0.08."],
+[5,"10% compounded quarterly, for 3 years, uses","i = 2.5% and n = 12","i = 10% and n = 3","i = 2.5% and n = 3","i = 10% and n = 12","Periodic rate = 10% ÷ 4. Periods = 3 × 4."],
+];
+
+// ---------- written theory bank ----------
+const WRITTEN=[
+{t:1,q:"Explain THREE reasons why profit maximisation may be inconsistent with shareholder wealth maximisation.",marks:6,pts:["Cash flows: profit uses accounting rules and non-cash items (e.g. depreciation); value comes from actual cash","Timing: profit ignores when returns arrive; earlier cash is worth more (time value of money)","Risk: profit ignores the uncertainty of future cash flows; riskier returns are worth less","Example / link: e.g. cutting training or maintenance raises profit now but lowers future value"],model:"<p>1. <b>Cash flows:</b> profit follows accounting rules and includes non-cash items such as depreciation. It does not show the actual cash generated, and cash is what creates value.</p><p>2. <b>Timing:</b> profit ignores when returns are received. Cash received earlier is worth more because it can be reinvested.</p><p>3. <b>Risk:</b> profit ignores how uncertain future cash flows are. Riskier returns are less valuable, and investors demand more for them.</p><p>For example, cutting maintenance boosts this year's profit but can reduce future cash flows and firm value.</p>"},
+{t:1,q:"Define the agency problem and agency costs. Explain TWO ways to reduce the agency problem.",marks:6,pts:["Agency problem: conflict of interest between principals (shareholders) and agents (managers) because ownership is separated from control","Agency costs: costs of monitoring managers / aligning interests / losses from poor decisions, borne by shareholders","Strategy 1 named AND explained (e.g. stock options: manager gains only if share price rises)","Strategy 2 named AND explained (e.g. performance pay, shareholder voting to replace management, threat of takeover)"],model:"<p>An <b>agency problem</b> arises when managers (agents) act in their own interests instead of the shareholders' (principals), because ownership is separated from control and their goals differ. <b>Agency costs</b> are the costs of monitoring managers and aligning their interests, plus losses from poor decisions. Shareholders bear them.</p><p><b>1. Stock options or equity pay:</b> managers become part-owners, so their wealth rises only when the share price rises. This aligns their interests with shareholders'.</p><p><b>2. Performance-based pay:</b> link bonuses to profit, share price or KPIs, so managers are rewarded for decisions that benefit shareholders.</p><p>Also accepted: shareholders voting to elect the board or replace management; the threat of a hostile takeover, which pushes managers to perform or be replaced.</p>"},
+{t:1,q:"Case: Mei runs a bakery as a sole proprietor. She takes in two partners to open more outlets, and later the business becomes a company listed on the stock exchange, with Mei as CEO. Mei has since bought a company jet, hired relatives into senior roles, and her bonus rose although the share price fell.<br>(a) For each of the three forms of business used, state ONE advantage and ONE disadvantage.<br>(b) Identify TWO behaviours that signal an agency problem.<br>(c) Suggest and explain ONE compensation strategy to align Mei's interests with shareholders'.",marks:10,pts:["Sole proprietorship: + easy to set up / keeps all profits / taxed once;  − unlimited liability / limited capital","Partnership: + more capital and skills, shared workload;  − unlimited liability / partner conflicts / hard to transfer ownership","Corporation: + limited liability / raise funds via shares / continuity;  − double taxation / costly regulation / agency problems","Agency signs: buying a company jet (perks), hiring relatives (personal interest), bonus rising while share price falls (any two)","Strategy named and explained, e.g. stock options or bonus tied to share price, so Mei gains only when shareholders gain"],model:"<p><b>(a)</b></p><ul><li><b>Sole proprietorship:</b> easy and cheap to set up, and Mei keeps all the profit. But she has unlimited liability, and capital is limited to her own.</li><li><b>Partnership:</b> the partners bring more capital and skills to open outlets. But each general partner has unlimited liability, and they may disagree.</li><li><b>Listed corporation:</b> limited liability, and it can raise large funds by issuing shares. But it faces double taxation, more regulation, and agency problems.</li></ul><p><b>(b)</b> Buying a company jet (spending on perks); hiring relatives into senior roles (putting personal interest first); her bonus rising even though the share price fell (pay not linked to performance).</p><p><b>(c)</b> Pay part of Mei's compensation in <b>stock options</b>. They are only valuable if the share price rises, so Mei benefits only when shareholders do, which aligns her interests with theirs.</p>"},
+{t:1,q:"Compare a general partnership and a corporation for three friends starting a fast-growing business. Give TWO pros and TWO cons of each, linked to their situation.",marks:8,pts:["Partnership pros: easy/cheap to set up, combined skills of the three friends, shared decisions","Partnership cons: unlimited liability for each partner, possible conflict / profit-sharing disputes","Corporation pros: limited liability, easier to raise capital for rapid growth via shares, continues beyond the founders","Corporation cons: complex and costly to set up, more regulation, double taxation, agency problems","Answers linked to the case (fast growth, three founders)"],model:"<p><b>Partnership.</b> Pros: quick and cheap to set up; it combines the three friends' skills and they share decisions. Cons: each partner has unlimited liability for the business's debts; disagreements over decisions or profit sharing could split them.</p><p><b>Corporation.</b> Pros: limited liability protects their personal assets; issuing shares makes it easier to raise the capital that rapid growth needs; the company continues even if one founder leaves. Cons: more complex and costly to set up and run; more regulation; double taxation; and once outside managers are hired, agency problems may appear.</p>"},
+{t:2,q:"List FOUR users of accounting information and explain how each uses it.",marks:8,pts:["Investors/shareholders: profitability, dividends, growth, to decide to buy, hold or sell shares","Lenders/banks: ability to repay and pay interest, to decide whether to lend","Management: planning, control and decision-making","Others (suppliers, employees, government, customers) with a correct use each"],model:"<ul><li><b>Investors:</b> look at profit, dividends and growth to decide whether to buy, hold or sell shares.</li><li><b>Lenders/banks:</b> check liquidity and solvency to decide whether the firm can repay a loan.</li><li><b>Managers:</b> use the information to plan, control costs and make decisions.</li><li><b>Suppliers:</b> judge whether they will be paid on credit.</li><li><b>Employees:</b> judge job security and pay prospects.</li><li><b>Government:</b> uses it for tax assessment and regulation.</li></ul>"},
+{t:2,q:"Differentiate between current assets, fixed (non-current) assets and intangible assets, with ONE example each.",marks:6,pts:["Current: expected to turn into cash or be used within 1 year, e.g. cash, inventory, receivables, prepaid","Fixed/non-current: physical assets used long-term in operations, e.g. machinery, buildings, vehicles","Intangible: no physical form but has value, e.g. patents, goodwill, copyright"],model:"<p><b>Current assets</b> are expected to be turned into cash or used within one year, e.g. inventory or accounts receivable. <b>Fixed (non-current) assets</b> are physical assets used in the business for more than a year, e.g. machinery or premises. <b>Intangible assets</b> have no physical form but have value, e.g. patents or goodwill.</p>"},
+{t:3,q:"Describe what each of the three financial statements (Balance Sheet, Income Statement, Statement of Retained Earnings) tells us, and how they are linked.",marks:6,pts:["Balance sheet: financial position (assets, liabilities, equity) at a point in time","Income statement: performance (revenue − expenses = net income) over a period","RE statement: how accumulated profit changes: beginning RE + NI − dividends","Link: NI from the income statement goes to the RE statement; ending RE goes to equity on the balance sheet"],model:"<p>The <b>balance sheet</b> shows the financial position at a point in time: what the firm owns (assets), what it owes (liabilities), and the owners' claim (equity). The <b>income statement</b> shows performance over a period: revenue minus expenses gives net income. The <b>statement of retained earnings</b> shows how profit kept in the business changes: beginning RE + net income − dividends = ending RE.</p><p><b>Link:</b> net income flows into the RE statement, and ending RE is carried to the equity section of the balance sheet.</p>"},
+{t:3,q:"Explain the difference between gross profit, operating profit (EBIT) and net income.",marks:6,pts:["Gross profit = Sales − COGS: shows production / core trading efficiency","Operating profit (EBIT) = Gross profit − operating expenses (incl. depreciation): profit from operations before financing and tax","Net income = EBIT − interest − tax: the final 'bottom line' available to shareholders"],model:"<p><b>Gross profit</b> = sales − cost of goods sold. It shows how efficiently goods are produced and sold. <b>Operating profit (EBIT)</b> = gross profit − operating expenses (salaries, rent, depreciation, etc.). It is the profit from operations before interest and tax. <b>Net income</b> = EBIT − interest − tax. It is the final 'bottom line' belonging to shareholders.</p>"},
+{t:3,q:"Distinguish between the cash basis and the accrual basis of accounting, and explain TWO reasons why net income differs from cash flow.",marks:6,pts:["Cash basis records revenue/expenses only when cash is received/paid","Accrual basis records revenue when earned and expenses when incurred, regardless of cash","Reason 1, timing: credit sales raise income before cash arrives; expenses accrued before they're paid","Reason 2, non-cash expenses: depreciation reduces income but no cash leaves"],model:"<p>Under the <b>cash basis</b>, revenue and expenses are recorded only when cash changes hands. Under the <b>accrual basis</b>, revenue is recorded when earned and expenses when incurred, whenever the cash moves.</p><p>Net income ≠ cash flow because of (1) <b>timing</b>: a credit sale increases income now, but the cash arrives later; and (2) <b>non-cash expenses</b>: depreciation reduces net income, but no cash is paid out.</p>"},
+{t:3,q:"Differentiate between depreciation expense and accumulated depreciation.",marks:4,pts:["Depreciation expense: the portion of the asset's cost allocated to THIS year; shown in the income statement; reduces profit","Accumulated depreciation: total depreciation charged since the asset was bought; shown in the balance sheet, deducted from cost to give net book value"],model:"<p><b>Depreciation expense</b> is the part of an asset's cost allocated to the current year. It appears in the income statement as an operating expense. <b>Accumulated depreciation</b> is the total of all depreciation charged since the asset was bought. It appears in the balance sheet, deducted from the asset's cost to give its net book value. Each year's expense adds to the accumulated total.</p>"},
+{t:3,q:"Explain the difference between dividends and interest expense.",marks:4,pts:["Interest: cost of borrowing paid to lenders; compulsory; an expense in the income statement, deducted before tax","Dividends: distribution of profit to shareholders; discretionary; not an expense, deducted in the RE statement from net income"],model:"<p><b>Interest</b> is the cost of borrowed money, paid to lenders. It is a legal obligation and appears in the income statement as an expense before tax. <b>Dividends</b> are a share of profit paid to shareholders. They are optional (decided by the board), are not an expense, and are deducted in the statement of retained earnings.</p>"},
+{t:3,q:"\"A company has reported consistently high net profits over several years, yet its retained earnings remain relatively low.\" Explain TWO possible reasons.",marks:4,pts:["High dividend payout: most profit is distributed to shareholders, so little is retained","Past accumulated losses (deficit) being offset, OR profits withdrawn (drawings) / used for share buybacks"],model:"<p>1. <b>High dividend payout:</b> the company distributes most of each year's profit as dividends, so only a small part is added to retained earnings.</p><p>2. <b>Accumulated losses from earlier years:</b> large past losses reduced RE, and recent profits are still making up the deficit. (Also accepted: owners withdrawing profits or using RE for share buybacks.)</p>"},
+{t:3,q:"Suggest TWO ways a company can use its retained earnings to maximise returns for shareholders.",marks:4,pts:["Distribute: pay dividends to shareholders (or drawings)","Reinvest: fund capital expenditure, R&D, expansion to new locations or overseas, other growth investments"],model:"<p>1. <b>Distribute the profit</b> as dividends, giving shareholders a direct cash return.</p><p>2. <b>Reinvest it in the business</b>: new plant and equipment, R&D, new locations or overseas expansion, to grow future cash flows and the share price.</p>"},
+{t:4,q:"Outline the THREE approaches to financial statement analysis.",marks:6,pts:["Trend analysis: compare statements year to year for direction, rate and amount of change","Common-size analysis: express items as % of sales (income statement) or total assets (balance sheet) so different-sized firms and years can be compared","Ratio analysis: relationships between figures, in groups (liquidity, solvency, asset management, profitability)"],model:"<p><b>Trend analysis:</b> compare a firm's statements across years to see the direction, rate and amount of change, which helps project future results. <b>Common-size analysis:</b> express every item as a % of sales (income statement) or of total assets (balance sheet), so years and different-sized firms can be compared. <b>Ratio analysis:</b> calculate relationships between figures (liquidity, solvency, asset management and profitability ratios) and compare them over time and against competitors or the industry.</p>"},
+{t:4,q:"State and explain the limitations of financial ratio analysis (any FOUR).",marks:8,pts:["Industry averages are only approximations; firms in an industry differ in size and strategy","Seasonal factors distort ratios taken at one point in time","Inflation distorts assets recorded at historical cost (e.g. ROA)","Different accounting practices (depreciation, inventory methods) make comparison unreliable","No universal 'good' value; it depends on industry and conditions"],model:"<ul><li><b>Industry averages are approximations:</b> firms in the same industry differ in size, strategy and operations.</li><li><b>Seasonal factors:</b> a ratio taken at one date (e.g. a retailer in December) may not represent the whole year.</li><li><b>Inflation:</b> older assets are recorded at historical cost, so ratios like ROA can mislead.</li><li><b>Different accounting practices:</b> different depreciation or inventory methods make comparisons unreliable.</li><li><b>No universal 'good' ratio:</b> what is acceptable depends on the industry and the economic situation.</li></ul>"},
+{t:4,q:"What three areas are combined in the DuPont formula? What is the advantage of DuPont over calculating ROE directly as Net income ÷ Equity?",marks:6,pts:["Profitability / operating efficiency: profit margin = NI ÷ Sales","Asset-use efficiency: total asset turnover = Sales ÷ Total assets","Financial leverage: equity multiplier = Total assets ÷ Equity","Advantage: shows WHAT drives ROE, so you can tell genuine performance (margin, efficiency) apart from risky leverage (debt)"],model:"<p>ROE = <b>profit margin</b> (NI ÷ Sales, profitability) × <b>total asset turnover</b> (Sales ÷ Total assets, efficiency) × <b>equity multiplier</b> (Total assets ÷ Equity, leverage).</p><p><b>Advantage:</b> a direct ROE gives one number but not its cause. DuPont shows whether ROE is high because of good cost control and asset use, or mainly because of high debt, which is riskier. Managers can then target the weak component.</p>"},
+];
+
+// ---------- calculation generators ----------
+const G={};
+G.dep=()=>{const life=R(4,12),dep=R(2,60)*1000,sal=pick([0,0,R(1,8)*1000]),cost=dep*life+sal,k=R(2,life-1);
+ return{t:3,q:`A machine bought at the start of Year 1 cost ${d(cost)}, has a useful life of ${life} years and a salvage value of ${d(sal)}. The company uses straight-line depreciation. Find:`,
+ parts:[{l:"Annual depreciation expense",a:dep,k:"money"},{l:`Accumulated depreciation at the end of Year ${k}`,a:dep*k,k:"money"},{l:`Net book value at the end of Year ${k}`,a:cost-dep*k,k:"money"}],
+ w:`Depreciation = (Cost − Salvage) ÷ Life = (${m(cost)} − ${m(sal)}) ÷ ${life} = <b>${d(dep)}</b><br>Accumulated after ${k} years = ${k} × ${m(dep)} = <b>${d(dep*k)}</b><br>Net book value = ${m(cost)} − ${m(dep*k)} = <b>${d(cost-dep*k)}</b>`}};
+G.is=()=>{const s=R(30,150)*10000,c=Math.round(s*R(35,60)/100/1000)*1000,ox=Math.round(s*R(12,25)/100/1000)*1000,dp=R(5,40)*1000,i=R(2,30)*1000,tr=pick([17,17,20,25]);
+ const gp=s-c,ebit=gp-ox-dp,ebt=ebit-i,tax=ebt*tr/100,ni=ebt-tax;if(ebt<=0)return G.is();
+ return{t:3,q:`Sales ${d(s)}; cost of goods sold ${d(c)}; general and admin expenses ${d(ox)}; depreciation ${d(dp)}; interest expense ${d(i)}; dividends paid ${d(R(1,5)*5000)}. Tax rate ${tr}%. Find:`,
+ parts:[{l:"Gross profit",a:gp,k:"money"},{l:"Operating income (EBIT)",a:ebit,k:"money"},{l:"Earnings before tax",a:ebt,k:"money"},{l:"Net income",a:ni,k:"money"}],
+ w:`GP = ${m(s)} − ${m(c)} = <b>${m(gp)}</b><br>EBIT = ${m(gp)} − ${m(ox)} − ${m(dp)} = <b>${m(ebit)}</b><br>EBT = ${m(ebit)} − ${m(i)} = <b>${m(ebt)}</b><br>Tax = ${m(ebt)} × ${tr}% = ${m(tax)}<br>Net income = ${m(ebt)} − ${m(tax)} = <b>${m(ni)}</b><br><i>Dividends are ignored. They belong in the retained earnings statement.</i>`}};
+G.re=()=>{const b=R(5,60)*10000,ni=R(5,40)*10000,sh=R(5,40)*10000,dps=pick([0.1,0.2,0.25,0.3,0.5]),dv=sh*dps;
+ return{t:3,q:`At the end of last year retained earnings were ${d(b)}. This year net income was ${d(ni)} and the company paid a dividend of $${dps.toFixed(2)} per share on ${sh.toLocaleString()} shares. Find:`,
+ parts:[{l:"Total dividends paid",a:dv,k:"money"},{l:"Ending retained earnings",a:b+ni-dv,k:"money"}],
+ w:`Dividends = ${dps} × ${sh.toLocaleString()} = <b>${d(dv)}</b><br>Ending RE = Beginning RE + NI − Dividends = ${m(b)} + ${m(ni)} − ${m(dv)} = <b>${d(b+ni-dv)}</b>`}};
+G.eq=()=>{const cash=R(2,20)*1000,eqp=R(5,30)*1000,inv=R(2,15)*1000,ar=R(1,10)*1000,loan=R(2,15)*1000,ap=R(1,8)*1000,ta=cash+eqp+inv+ar,tl=loan+ap;if(ta<=tl)return G.eq();
+ return{t:2,q:`A business has cash ${d(cash)}, equipment ${d(eqp)}, inventory ${d(inv)} and accounts receivable ${d(ar)}. It owes a bank loan of ${d(loan)} and accounts payable of ${d(ap)}. Find:`,
+ parts:[{l:"Total assets",a:ta,k:"money"},{l:"Total liabilities",a:tl,k:"money"},{l:"Capital (equity)",a:ta-tl,k:"money"}],
+ w:`Assets = ${m(cash)} + ${m(eqp)} + ${m(inv)} + ${m(ar)} = <b>${m(ta)}</b><br>Liabilities = ${m(loan)} + ${m(ap)} = <b>${m(tl)}</b><br>Capital = Assets − Liabilities = <b>${d(ta-tl)}</b>`}};
+G.ar=()=>{const ar=R(10,90)*1000,pc=pick([2,4,5,8,10]),al=ar*pc/100;
+ return{t:3,q:`Trade receivables are ${d(ar)}. The allowance for doubtful debts is ${pc}% of receivables. Find:`,
+ parts:[{l:"Allowance for doubtful debts",a:al,k:"money"},{l:"Net receivables shown in the balance sheet",a:ar-al,k:"money"}],
+ w:`Allowance = ${pc}% × ${m(ar)} = <b>${m(al)}</b><br>Balance sheet: Trade receivables ${m(ar)} less allowance (${m(al)}) = <b>${d(ar-al)}</b>`}};
+G.liq=()=>{const cl=R(20,90)*1000,cash=R(3,40)*1000,ar=R(5,50)*1000,inv=R(5,60)*1000,pre=R(1,8)*1000,ca=cash+ar+inv+pre;
+ return{t:4,q:`Current assets: cash ${d(cash)}, accounts receivable ${d(ar)}, inventory ${d(inv)}, prepaid expenses ${d(pre)}. Current liabilities ${d(cl)}. Find (2 d.p.):`,
+ parts:[{l:"Current ratio",a:ca/cl,k:"ratio"},{l:"Quick ratio",a:(ca-inv)/cl,k:"ratio"},{l:"Cash ratio",a:cash/cl,k:"ratio"}],
+ w:`Total CA = ${m(ca)}<br>Current = ${m(ca)} ÷ ${m(cl)} = <b>${r2(ca/cl)}</b><br>Quick = (${m(ca)} − ${m(inv)}) ÷ ${m(cl)} = <b>${r2((ca-inv)/cl)}</b><br>Cash = ${m(cash)} ÷ ${m(cl)} = <b>${r2(cash/cl)}</b><br><i>Comment: ${ca/cl>=1?"current ratio ≥ 1, so it can cover short-term debts":"current ratio < 1, so it may struggle to pay short-term debts"}${(ca-inv)/cl<1?"; quick ratio < 1, so it relies on selling inventory":""}.</i>`}};
+G.solv=()=>{const ta=R(50,300)*10000,tl=Math.round(ta*R(30,80)/100/1000)*1000,ebit=R(10,90)*10000,int=R(2,15)*10000,dep=R(1,20)*10000;
+ return{t:4,q:`Total assets ${d(ta)}; total liabilities ${d(tl)}; EBIT ${d(ebit)}; interest expense ${d(int)}; depreciation ${d(dep)}. Find (2 d.p.):`,
+ parts:[{l:"Debt ratio (%)",a:tl/ta*100,k:"pct"},{l:"Times interest earned",a:ebit/int,k:"ratio"},{l:"Cash coverage ratio",a:(ebit+dep)/int,k:"ratio"}],
+ w:`Debt ratio = ${m(tl)} ÷ ${m(ta)} = <b>${p1(tl/ta*100)}</b><br>TIE = EBIT ÷ Interest = ${m(ebit)} ÷ ${m(int)} = <b>${r2(ebit/int)}×</b><br>Cash coverage = (EBIT + Dep) ÷ Interest = (${m(ebit)} + ${m(dep)}) ÷ ${m(int)} = <b>${r2((ebit+dep)/int)}×</b>`}};
+G.asset=()=>{const s=R(50,400)*10000,c=Math.round(s*R(40,70)/100/1000)*1000,inv=R(5,60)*10000,ar=R(5,60)*10000,ta=R(40,300)*10000,it=c/inv,rt=s/ar;
+ return{t:4,q:`Sales ${d(s)}; COGS ${d(c)}; inventory ${d(inv)}; accounts receivable ${d(ar)}; total assets ${d(ta)}. Use 365 days. Find:`,
+ parts:[{l:"Inventory turnover (×)",a:it,k:"ratio"},{l:"Days' sales in inventory",a:365/it,k:"days"},{l:"Receivables turnover (×)",a:rt,k:"ratio"},{l:"Days' sales in receivables",a:365/rt,k:"days"},{l:"Total asset turnover (×)",a:s/ta,k:"ratio"}],
+ w:`Inventory turnover = COGS ÷ Inventory = ${m(c)} ÷ ${m(inv)} = <b>${r2(it)}</b><br>Days in inventory = 365 ÷ ${r2(it)} = <b>${(365/it).toFixed(1)}</b><br>Receivables turnover = Sales ÷ AR = ${m(s)} ÷ ${m(ar)} = <b>${r2(rt)}</b><br>Days in receivables = 365 ÷ ${r2(rt)} = <b>${(365/rt).toFixed(1)}</b><br>Asset turnover = Sales ÷ Total assets = <b>${r2(s/ta)}</b><br><i>Inventory turnover uses COGS; receivables turnover uses Sales.</i>`}};
+G.prof=()=>{const s=R(50,400)*10000,ni=Math.round(s*R(3,18)/100/1000)*1000,ta=R(50,300)*10000,eq=Math.round(ta*R(25,70)/100/1000)*1000;
+ const pm=ni/s,at=s/ta,em=ta/eq;
+ return{t:4,q:`Sales ${d(s)}; net income ${d(ni)}; total assets ${d(ta)}; shareholders' equity ${d(eq)}. Find (% to 1 d.p., others 2 d.p.):`,
+ parts:[{l:"Profit margin (%)",a:pm*100,k:"pct"},{l:"ROA (%)",a:ni/ta*100,k:"pct"},{l:"ROE (%)",a:ni/eq*100,k:"pct"},{l:"Equity multiplier (×)",a:em,k:"ratio"}],
+ w:`Profit margin = ${m(ni)} ÷ ${m(s)} = <b>${p1(pm*100)}</b><br>ROA = ${m(ni)} ÷ ${m(ta)} = <b>${p1(ni/ta*100)}</b><br>ROE = ${m(ni)} ÷ ${m(eq)} = <b>${p1(ni/eq*100)}</b><br>Equity multiplier = ${m(ta)} ÷ ${m(eq)} = <b>${r2(em)}</b><br>DuPont check: ${p1(pm*100)} × ${r2(at)} × ${r2(em)} = ${p1(pm*at*em*100)} = ROE ✓`}};
+G.dupont=()=>{const pm=R(3,15),at=R(5,30)/10,em=R(12,40)/10,at2=r2(at+R(3,12)/10);
+ return{t:4,q:`A firm has a net profit margin of ${pm}%, total asset turnover of ${at} and an equity multiplier of ${em}.`,
+ parts:[{l:"ROE using DuPont (%)",a:pm*at*em,k:"pct"},{l:`ROE (%) if asset turnover improved to ${at2}`,a:pm*at2*em,k:"pct"}],
+ w:`ROE = PM × AT × EM = ${pm}% × ${at} × ${em} = <b>${p1(pm*at*em)}</b><br>New ROE = ${pm}% × ${at2} × ${em} = <b>${p1(pm*at2*em)}</b><br><i>${em>=3?"The high equity multiplier means a large part of ROE comes from debt (risk).":"Leverage is moderate, so ROE is driven mainly by margin and efficiency."}</i>`}};
+G.cs=()=>{const s=R(100,900)*10000,c=Math.round(s*R(40,65)/100/1000)*1000,ox=Math.round(s*R(10,25)/100/1000)*1000,ni=Math.round(s*R(3,12)/100/1000)*1000;
+ return{t:4,q:`Prepare common-size figures. Sales ${d(s)}; COGS ${d(c)}; operating expenses ${d(ox)}; net income ${d(ni)}. Express as % of sales (1 d.p.):`,
+ parts:[{l:"COGS %",a:c/s*100,k:"pct"},{l:"Gross profit %",a:(s-c)/s*100,k:"pct"},{l:"Operating expenses %",a:ox/s*100,k:"pct"},{l:"Net income % (net margin)",a:ni/s*100,k:"pct"}],
+ w:`Each item ÷ Sales × 100:<br>COGS = ${m(c)} ÷ ${m(s)} = <b>${p1(c/s*100)}</b><br>Gross profit = ${m(s-c)} ÷ ${m(s)} = <b>${p1((s-c)/s*100)}</b><br>Operating expenses = <b>${p1(ox/s*100)}</b><br>Net income = <b>${p1(ni/s*100)}</b>`}};
+G.lump=()=>{const pv=R(1,50)*1000,rate=pick([4,5,6,8,10,12]),yrs=R(2,10),M=pick([1,1,2,4,12]),i=rate/100/M,n=yrs*M,fv=pv*Math.pow(1+i,n),fv2=R(5,80)*1000,pv2=fv2/Math.pow(1+i,n);
+ const cmp={1:"annually",2:"semi-annually",4:"quarterly",12:"monthly"}[M];
+ return{t:5,q:`Interest is ${rate}% per year, compounded ${cmp}.`,
+ parts:[{l:`FV of ${d(pv)} invested for ${yrs} years`,a:fv,k:"money"},{l:`PV of ${d(fv2)} received in ${yrs} years`,a:pv2,k:"money"}],
+ w:`Periodic rate i = ${rate}% ÷ ${M} = ${(i*100).toFixed(4).replace(/\.?0+$/,"")}%, n = ${yrs} × ${M} = ${n}<br>FV = PV(1+i)<sup>n</sup> = ${m(pv)} × (1+${r2(i*10000)/10000})<sup>${n}</sup> = <b>${d(fv)}</b><br>PV = FV ÷ (1+i)<sup>n</sup> = ${m(fv2)} ÷ ${(Math.pow(1+i,n)).toFixed(4)} = <b>${d(pv2)}</b>`}};
+G.ann=()=>{const pmt=R(1,50)*100,rate=pick([3,4,5,6,8,10]),n=R(3,15),i=rate/100,fva=pmt*(Math.pow(1+i,n)-1)/i,pva=pmt*(1/i-1/(i*Math.pow(1+i,n)));
+ return{t:5,q:`A payment of ${d(pmt)} is made at the end of every year for ${n} years at ${rate}% per year.`,
+ parts:[{l:"Future value of the annuity (FVA)",a:fva,k:"money"},{l:"Present value of the annuity (PVA)",a:pva,k:"money"}],
+ w:`FVA = PMT × [(1+i)<sup>n</sup> − 1] ÷ i = ${m(pmt)} × [(${1+i})<sup>${n}</sup> − 1] ÷ ${i} = ${m(pmt)} × ${((Math.pow(1+i,n)-1)/i).toFixed(4)} = <b>${d(fva)}</b><br>PVA = PMT × [1/i − 1/(i(1+i)<sup>n</sup>)] = ${m(pmt)} × ${(1/i-1/(i*Math.pow(1+i,n))).toFixed(4)} = <b>${d(pva)}</b>`}};
+G.perp=()=>{const pmt=R(2,60)*100,rate=pick([4,5,6,8,10,12]),nom=pick([6,8,10,12,18]),M=pick([2,4,12]);
+ const ear=(Math.pow(1+nom/100/M,M)-1)*100;
+ return{t:5,q:`(i) A perpetuity pays ${d(pmt)} a year forever; the required rate is ${rate}%.<br>(ii) A loan charges ${nom}% per year compounded ${({2:"semi-annually",4:"quarterly",12:"monthly"})[M]}.`,
+ parts:[{l:"PV of the perpetuity",a:pmt/(rate/100),k:"money"},{l:"Effective annual rate EAR (%, 2 d.p.)",a:ear,k:"pct"}],
+ w:`PV = PMT ÷ i = ${m(pmt)} ÷ ${rate/100} = <b>${d(pmt/(rate/100))}</b><br>EAR = (1 + ${nom}%/${M})<sup>${M}</sup> − 1 = (${(1+nom/100/M).toFixed(5)})<sup>${M}</sup> − 1 = <b>${ear.toFixed(2)}%</b>`}};
+G.trend=()=>{const yrs=[2022,2023,2024,2025];let ca=R(15,30)*1000,cl=R(8,14)*1000,inv=R(4,8)*1000;const rows=[];const dir=pick(["down","up"]);
+ for(let k=0;k<4;k++){rows.push([ca,cl,inv]);ca=Math.round(ca*(1+R(5,15)/100)/100)*100;cl=Math.round(cl*(1+(dir==="down"?R(15,30):R(0,6))/100)/100)*100;inv=Math.round(inv*(1+R(0,10)/100)/100)*100}
+ const cr=rows.map(r=>r[0]/r[1]),qr=rows.map(r=>(r[0]-r[2])/r[1]);
+ return{t:4,q:`Calculate the current and quick ratios for each year, then comment on liquidity.<table class="data"><tr><th></th>${yrs.map(y=>"<th>"+y+"</th>").join("")}</tr><tr><td>Current assets</td>${rows.map(r=>"<td class=n>"+d(r[0])+"</td>").join("")}</tr><tr><td>Current liabilities</td>${rows.map(r=>"<td class=n>"+d(r[1])+"</td>").join("")}</tr><tr><td>Inventory</td>${rows.map(r=>"<td class=n>"+d(r[2])+"</td>").join("")}</tr></table>`,
+ parts:yrs.flatMap((y,k)=>[{l:`${y} current ratio`,a:cr[k],k:"ratio"},{l:`${y} quick ratio`,a:qr[k],k:"ratio"}]),
+ written:"Comment on the firm's liquidity over the period:",
+ w:yrs.map((y,k)=>`${y}: CR = ${m(rows[k][0])} ÷ ${m(rows[k][1])} = <b>${r2(cr[k])}</b>; QR = (${m(rows[k][0])} − ${m(rows[k][2])}) ÷ ${m(rows[k][1])} = <b>${r2(qr[k])}</b>`).join("<br>")+
+ `<h4>Model comment</h4>The current ratio moved from ${r2(cr[0])} to ${r2(cr[3])} and the quick ratio from ${r2(qr[0])} to ${r2(qr[3])}. ${cr[3]<cr[0]?"Liquidity has <b>weakened</b> because current liabilities grew faster than current assets":"Liquidity has <b>improved or held steady</b> because current assets grew at least as fast as current liabilities"}. ${qr[3]>=1?"The quick ratio is still at or above 1, so the firm can meet short-term debts without selling inventory.":"The quick ratio is below 1, so the firm depends on selling inventory to pay short-term debts, which is a risk."} ${cr[3]<cr[0]?"Management should watch the growth in short-term borrowing and payables.":"Very high ratios may also mean idle cash or excess inventory."}`}};
+
+// ---------- Q12 full statements generator ----------
+function genQ12(){
+ for(let tries=0;tries<200;tries++){
+  const Y=pick([2024,2025]),life=R(5,15),dep=R(10,80)*1000,sal=pick([0,0,R(1,10)*5000]),cost=dep*life+sal,used=R(1,life-2),accPrior=dep*used;
+  const sales=R(80,220)*10000,cogs=Math.round(sales*R(30,55)/100/1000)*1000;
+  const exp=[["Salaries and Wages",Math.round(sales*R(10,20)/100/1000)*1000],["Rent Expenses",R(20,90)*1000],["Utilities expense",R(5,30)*1000],["Insurance expense",R(3,12)*1000],[pick(["Advertising expense","Selling and Admin Expense"]),R(10,40)*1000]];
+  const interest=R(5,40)*1000,tr=17;
+  const gp=sales-cogs,opx=exp.reduce((a,e)=>a+e[1],0)+dep,ebit=gp-opx,ebt=ebit-interest,tax=ebt*tr/100,ni=ebt-tax;
+  if(ebt<50000)continue;
+  const bRE=R(10,60)*10000,div=Math.min(R(2,12)*5000,Math.floor(ni/2/5000)*5000);
+  const eRE=bRE+ni-div;
+  const ar=R(10,40)*10000,allowPct=pick([0,0,5,10]),allow=ar*allowPct/100,inv=R(10,50)*10000,pre=R(5,30)*1000;
+  const ap=R(4,15)*10000,std=R(2,15)*10000,ltd=R(5,40)*10000,cs=R(2,15)*10000;
+  const accEnd=accPrior+dep,netPPE=cost-accEnd,netAR=ar-allow;
+  const cash=ap+std+ltd+cs+eRE-(netPPE+inv+netAR+pre);
+  if(cash<5000||cash>400000)continue;
+  const tca=pre+inv+netAR+cash,ta=netPPE+tca,tcl=ap+std,tl=tcl+ltd,teq=cs+eRE;
+  return{Y,life,dep,sal,cost,accPrior,sales,cogs,exp,interest,tr,gp,opx,ebit,ebt,tax,ni,bRE,div,eRE,ar,allowPct,allow,inv,pre,ap,std,ltd,cs,accEnd,netPPE,netAR,cash,tca,ta,tcl,tl,teq,co:pick(["TruckRent Ltd","NovaTech Pte Ltd","Harbour Foods Ltd","GreenBuild Corp","Urban Cycles Ltd","Sunrise Logistics Ltd"])};
+ }
+}
+function q12Card(z){
+ const items=[["Sales",z.sales],["Cost of Goods Sold",z.cogs],...z.exp,["Interest Expense",z.interest],["Plant and Equipment",z.cost],[`Accumulated Depreciation on Plant and Equipment, 31/12/${z.Y-1}`,z.accPrior],["Cash",z.cash],["Accounts Receivable",z.ar],["Inventory",z.inv],["Prepaid Expenses",z.pre],["Accounts Payable",z.ap],["Short-term Debt",z.std],["Long-term Debt",z.ltd],["Common Stock",z.cs]];
+ const inp=(key,a)=>`<input class="num" data-key="${key}" data-a="${a}" data-k="money" inputmode="decimal" aria-label="${key}">`;
+ const exRows=z.exp.map(e=>`<tr><td>${e[0]}</td><td class=n>${m(e[1])}</td><td></td></tr>`).join("");
+ const q=`<p>You are the financial analyst for <b>${z.co}</b>. The details below are as of 31 December ${z.Y}. Corporate tax is ${z.tr}%.</p>
+ <table class="data"><tr><th>Financial items</th><th>$</th></tr>${items.map(i=>`<tr><td>${i[0]}</td><td class=n>${m(i[1])}</td></tr>`).join("")}</table>
+ <p>Additional information:<br>i. Retained earnings at the beginning of ${z.Y} were ${d(z.bRE)}. Dividends of ${d(z.div)} were declared and paid in ${z.Y}.<br>ii. Plant and equipment is depreciated straight-line over a useful life of ${z.life} years with ${z.sal?d(z.sal)+" salvage value":"zero salvage value"}.${z.allowPct?`<br>iii. An allowance for doubtful debts of ${z.allowPct}% of accounts receivable is to be made.`:""}</p>
+ <p><b>Prepare (a) the Income Statement, (b) the Statement of Retained Earnings and (c) the Balance Sheet.</b> Write it out on paper first if you can, then fill in the key lines below and press <b>Check</b>.</p>
+ <div class="tip">Enter amounts without $ or commas (commas are fine too). Show deductions as positive numbers.</div>
+ <h4>(a) Income Statement for the year ended 31 December ${z.Y}</h4>
+ <table><tr><th></th><th>$</th><th>$</th></tr>
+ <tr><td>Sales</td><td></td><td class=n>${m(z.sales)}</td></tr><tr><td>Less: Cost of Goods Sold</td><td></td><td class=n>(${m(z.cogs)})</td></tr>
+ <tr class=key><td>Gross Profit</td><td></td><td class=n>${inp("Gross profit",z.gp)}</td></tr>
+ <tr><td colspan=3><i>Less: Operating expenses</i></td></tr>${exRows}
+ <tr><td>Depreciation expense</td><td class=n>${inp("Depreciation expense",z.dep)}</td><td></td></tr>
+ <tr><td>Total operating expenses</td><td></td><td class=n>${inp("Total operating expenses",z.opx)}</td></tr>
+ <tr class=key><td>Operating Income (EBIT)</td><td></td><td class=n>${inp("EBIT",z.ebit)}</td></tr>
+ <tr><td>Less: Interest expense</td><td></td><td class=n>(${m(z.interest)})</td></tr>
+ <tr class=key><td>Earnings before tax</td><td></td><td class=n>${inp("EBT",z.ebt)}</td></tr>
+ <tr><td>Less: Tax (${z.tr}%)</td><td></td><td class=n>${inp("Tax",z.tax)}</td></tr>
+ <tr class=key><td>Net Income</td><td></td><td class=n>${inp("Net income",z.ni)}</td></tr></table>
+ <h4>(b) Statement of Retained Earnings for the year ended 31 December ${z.Y}</h4>
+ <table><tr><td>Beginning retained earnings</td><td class=n>${m(z.bRE)}</td></tr><tr><td>Add: Net income</td><td class=n><i>(from a)</i></td></tr><tr><td>Less: Dividends</td><td class=n>(${m(z.div)})</td></tr>
+ <tr class=key><td>Ending retained earnings</td><td class=n>${inp("Ending retained earnings",z.eRE)}</td></tr></table>
+ <h4>(c) Balance Sheet as at 31 December ${z.Y}</h4>
+ <table><tr><th></th><th>$</th><th>$</th></tr>
+ <tr><td>Plant and Equipment</td><td class=n>${m(z.cost)}</td><td></td></tr>
+ <tr><td>Less: Accumulated depreciation (31/12/${z.Y})</td><td class=n>${inp("Accumulated depreciation",z.accEnd)}</td><td></td></tr>
+ <tr class=key><td>Net Plant and Equipment</td><td></td><td class=n>${inp("Net P&E",z.netPPE)}</td></tr>
+ <tr><td colspan=3><i>Current assets (least liquid first)</i></td></tr>
+ <tr><td>Prepaid expenses</td><td class=n>${m(z.pre)}</td><td></td></tr><tr><td>Inventory</td><td class=n>${m(z.inv)}</td><td></td></tr>
+ <tr><td>Accounts receivable${z.allowPct?" (net of allowance)":""}</td><td class=n>${z.allowPct?inp("Net receivables",z.netAR):m(z.ar)}</td><td></td></tr>
+ <tr><td>Cash</td><td class=n>${m(z.cash)}</td><td></td></tr>
+ <tr><td>Total current assets</td><td></td><td class=n>${inp("Total current assets",z.tca)}</td></tr>
+ <tr class=key><td>Total Assets</td><td></td><td class=n>${inp("Total assets",z.ta)}</td></tr>
+ <tr><td>Accounts payable</td><td class=n>${m(z.ap)}</td><td></td></tr><tr><td>Short-term debt</td><td class=n>${m(z.std)}</td><td></td></tr>
+ <tr><td>Total current liabilities</td><td></td><td class=n>${inp("Total current liabilities",z.tcl)}</td></tr>
+ <tr><td>Long-term debt</td><td></td><td class=n>${m(z.ltd)}</td></tr>
+ <tr class=key><td>Total Liabilities</td><td></td><td class=n>${inp("Total liabilities",z.tl)}</td></tr>
+ <tr><td>Common stock</td><td class=n>${m(z.cs)}</td><td></td></tr><tr><td>Retained earnings</td><td class=n><i>(from b)</i></td><td></td></tr>
+ <tr><td>Total shareholders' equity</td><td></td><td class=n>${inp("Total equity",z.teq)}</td></tr>
+ <tr class=key><td>Total Liabilities and Equity</td><td></td><td class=n>${inp("Total liabilities and equity",z.tl+z.teq)}</td></tr></table>`;
+ const w=`<h4>Workings</h4>Depreciation = (${m(z.cost)} − ${m(z.sal)}) ÷ ${z.life} = <b>${m(z.dep)}</b><br>
+ Total operating expenses = ${z.exp.map(e=>m(e[1])).join(" + ")} + ${m(z.dep)} = <b>${m(z.opx)}</b><br>
+ GP = ${m(z.sales)} − ${m(z.cogs)} = <b>${m(z.gp)}</b>; EBIT = ${m(z.gp)} − ${m(z.opx)} = <b>${m(z.ebit)}</b>; EBT = ${m(z.ebit)} − ${m(z.interest)} = <b>${m(z.ebt)}</b><br>
+ Tax = ${m(z.ebt)} × ${z.tr}% = <b>${m(z.tax)}</b>; Net income = <b>${m(z.ni)}</b><br>
+ Ending RE = ${m(z.bRE)} + ${m(z.ni)} − ${m(z.div)} = <b>${m(z.eRE)}</b><br>
+ Accumulated depreciation = ${m(z.accPrior)} (last year) + ${m(z.dep)} (this year) = <b>${m(z.accEnd)}</b>; Net P&E = ${m(z.cost)} − ${m(z.accEnd)} = <b>${m(z.netPPE)}</b><br>
+ ${z.allowPct?`Net receivables = ${m(z.ar)} − ${z.allowPct}% (${m(z.allow)}) = <b>${m(z.netAR)}</b><br>`:""}
+ Current assets = ${m(z.pre)} + ${m(z.inv)} + ${m(z.netAR)} + ${m(z.cash)} = <b>${m(z.tca)}</b>; Total assets = ${m(z.netPPE)} + ${m(z.tca)} = <b>${m(z.ta)}</b><br>
+ Current liabilities = ${m(z.ap)} + ${m(z.std)} = <b>${m(z.tcl)}</b>; Total liabilities = ${m(z.tcl)} + ${m(z.ltd)} = <b>${m(z.tl)}</b><br>
+ Equity = ${m(z.cs)} + ${m(z.eRE)} = <b>${m(z.teq)}</b>; Liabilities + Equity = <b>${m(z.tl+z.teq)}</b> = Total assets ✓
+ <h4>Marks are usually lost for</h4>forgetting to add this year's depreciation to last year's accumulated depreciation; putting dividends in the income statement; taxing EBIT instead of EBT; using beginning RE in the balance sheet; missing headings ("For the year ended" vs "As at").`;
+ return{type:"stmt",t:3,title:"Q12: Prepare the financial statements",q,w};
+}
+
+// ---------- building sets ----------
+const mcqObj=x=>({type:"mcq",t:x[0],q:x[1],opts:shuffle([{s:x[2],c:1},{s:x[3]},{s:x[4]},{s:x[5]}]),w:x[6],src:x});
+const writtenObj=x=>({type:"written",t:x.t,q:x.q,marks:x.marks,pts:x.pts,model:x.model,src:x});
+const calcObj=g=>Object.assign({type:"calc",gen:g},G[g]());
+const CALC3=["dep","is","re","eq","ar"],CALC4=["liq","solv","asset","prof","dupont","cs","trend"],CALC5=["lump","ann","perp"];
+function build(mode){
+ const L=[];
+ if(mode==="paper"){
+  L.push({sec:"Section A: Multiple choice (10 questions)"});
+  shuffle(MCQ.filter(x=>x[0]<=4)).slice(0,10).forEach(x=>L.push(mcqObj(x)));
+  L.push({sec:"Section B: Short answer questions"});
+  L.push(writtenObj(pick(WRITTEN.filter(w=>w.t===1&&w.marks>=8))));
+  L.push(Object.assign(q12Card(genQ12()),{gen:"q12"}));
+  L.push(writtenObj(pick(WRITTEN.filter(w=>/retained earnings/i.test(w.q)))));
+ }else if(mode==="q12"){L.push(Object.assign(q12Card(genQ12()),{gen:"q12"}));L.push(writtenObj(pick(WRITTEN.filter(w=>/retained earnings/i.test(w.q)))))}
+ else if(mode==="written"){shuffle(WRITTEN).slice(0,6).forEach(x=>L.push(writtenObj(x)))}
+ else if(mode==="calc"){shuffle(CALC3.concat(CALC4)).slice(0,8).forEach(g=>L.push(calcObj(g)))}
+ else if(mode==="ratios"){shuffle(CALC4).forEach(g=>L.push(calcObj(g)));shuffle(WRITTEN.filter(w=>w.t===4)).slice(0,2).forEach(x=>L.push(writtenObj(x)))}
+ else if(mode==="tvm"){CALC5.forEach(g=>L.push(calcObj(g)));CALC5.forEach(g=>L.push(calcObj(g)));MCQ.filter(x=>x[0]===5).forEach(x=>L.push(mcqObj(x)))}
+ else if(mode==="mcq"){shuffle(MCQ).slice(0,15).forEach(x=>L.push(mcqObj(x)))}
+ return L;
+}
+
+// ---------- rendering ----------
+let SET=[],MODE="paper";
+const app=document.getElementById("app");
+function cardHTML(o,i){
+ const head=`<div class="qh"><b>${o.title||("Question "+o.no)}</b><span class="tag">${T[o.t]}${o.marks?" · "+o.marks+" marks":""}</span></div>`;
+ let body="";
+ if(o.type==="mcq"){body=`<p>${o.q}</p>`+o.opts.map((p,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${"ABCD"[j]}. ${p.s}</span></label>`).join("")+
+   `<div class="btns"><button class="btn go" data-act="check">Check</button><button class="btn" data-act="redo">↻ Redo this question</button></div><div class="out"></div>`}
+ if(o.type==="calc"){body=`<p>${o.q}</p>`+o.parts.map((p,j)=>`<div class="row"><span class="l">${"abcdefghij"[j]}) ${p.l}</span><input class="num" data-a="${p.a}" data-k="${p.k}" inputmode="decimal" aria-label="${p.l}"><span class="hint">${unitHint[p.k]}</span><span class="fb"></span></div>`).join("")+
+   (o.written?`<div class="part"><label>${o.written}</label><textarea placeholder="Write your comment as you would in the exam…"></textarea></div>`:"")+
+   `<div class="btns"><button class="btn go" data-act="check">Check & show working</button><button class="btn" data-act="redo">↻ New numbers</button></div><div class="out"></div>`}
+ if(o.type==="written"){body=`<p>${o.q}</p><textarea placeholder="Write your answer as you would in the exam…"></textarea>
+   <div class="btns"><button class="btn go" data-act="model">Show model answer & mark it</button><button class="btn" data-act="redo">↻ Clear and redo</button></div><div class="out"></div>`}
+ if(o.type==="stmt"){body=o.q+`<div class="btns"><button class="btn go" data-act="check">Check</button><button class="btn" data-act="work">Show full workings</button><button class="btn" data-act="redo">↻ New company</button></div><div class="out"></div>`}
+ return head+body;
+}
+function render(){
+ app.innerHTML="";let no=0;
+ if(MODE==="paper")app.insertAdjacentHTML("beforeend",`<div class="tip">Mock paper in the MST layout: 10 MCQs, then written questions. Aim for about 60 minutes. Write on paper first, then check here.</div>`);
+ SET.forEach((o,i)=>{
+  if(o.sec){app.insertAdjacentHTML("beforeend",`<div class="sec">${o.sec}</div>`);return}
+  o.no=++no;o.res=null;
+  const c=document.createElement("div");c.className="card";c.dataset.i=i;c.innerHTML=cardHTML(o,i);app.appendChild(c);
+ });
+ score();
+}
+function score(){let got=0,tot=0;SET.forEach(o=>{if(o.res){got+=o.res[0];tot+=o.res[1]}});
+ const n=SET.filter(o=>!o.sec).length,done=SET.filter(o=>o.res).length;
+ document.getElementById("score").textContent=`Answered ${done}/${n} · Score ${got}/${tot}`+(tot?` (${Math.round(got/tot*100)}%)`:"")}
+function checkInputs(card){let ok=0,all=0;card.querySelectorAll("input.num").forEach(inp=>{all++;const g=close(parseNum(inp.value),+inp.dataset.a,inp.dataset.k);inp.classList.toggle("ok",g);inp.classList.toggle("no",!g);if(g)ok++;
+  const fb=inp.parentElement.querySelector(".fb");if(fb){fb.className="fb "+(g?"ok":"no");fb.textContent=g?"✓":"✗ "+fmtAns(+inp.dataset.a,inp.dataset.k)}});return[ok,all]}
+function fmtAns(a,k){return k==="money"?d(a):k==="pct"?a.toFixed(2)+"%":k==="days"?a.toFixed(1)+" days":a.toFixed(2)}
+app.addEventListener("click",e=>{
+ const b=e.target.closest("button[data-act]");if(!b)return;
+ const card=b.closest(".card"),i=+card.dataset.i,o=SET[i],out=card.querySelector(".out"),act=b.dataset.act;
+ if(act==="redo"){
+  let n;
+  if(o.type==="calc")n=calcObj(o.gen);else if(o.type==="stmt")n=Object.assign(q12Card(genQ12()),{gen:"q12"});else if(o.type==="mcq")n=mcqObj(o.src);else n=writtenObj(o.src);
+  n.no=o.no;SET[i]=n;card.innerHTML=cardHTML(n,i);score();return}
+ if(o.type==="mcq"&&act==="check"){
+  const sel=card.querySelector("input[type=radio]:checked");if(!sel){out.innerHTML=`<p class="fb no">Pick an option first.</p>`;return}
+  const j=+sel.value,ok=!!o.opts[j].c;card.querySelectorAll(".opt").forEach((el,k)=>{el.classList.toggle("ok",!!o.opts[k].c);el.classList.toggle("no",k===j&&!ok)});
+  card.querySelectorAll("input[type=radio]").forEach(r=>r.disabled=true);
+  out.innerHTML=`<div class="work"><b class="fb ${ok?"ok":"no"}">${ok?"Correct":"Not quite"}</b>: ${o.w}</div>`;o.res=[ok?1:0,1];score();return}
+ if(o.type==="calc"&&act==="check"){const r=checkInputs(card);o.res=r;out.innerHTML=`<div class="work"><b>${r[0]}/${r[1]} correct.</b><h4>Working</h4>${o.w}</div>`;score();return}
+ if(o.type==="stmt"&&act==="check"){const r=checkInputs(card);o.res=r;out.innerHTML=`<div class="work"><b>${r[0]}/${r[1]} lines correct.</b> Red boxes are wrong. Fix them and check again, or press <b>Show full workings</b>.</div>`;score();return}
+ if(o.type==="stmt"&&act==="work"){out.innerHTML=`<div class="work">${o.w}</div>`;return}
+ if(o.type==="written"&&act==="model"){
+  out.innerHTML=`<div class="model"><h4>Model answer</h4>${o.model}<h4>Mark yourself: tick each point your answer covers</h4><div class="pts">${o.pts.map((p,k)=>`<label><input type="checkbox" data-pt="${k}"> <span>${p}</span></label>`).join("")}</div><p class="hint">A point only counts if you explained it, not just named it, and linked it to the case where there is one.</p></div>`;
+  o.res=[0,o.pts.length];score();
+  out.querySelectorAll("input[data-pt]").forEach(cb=>cb.addEventListener("change",()=>{o.res=[out.querySelectorAll("input[data-pt]:checked").length,o.pts.length];score()}));return}
+});
+document.querySelectorAll(".mode").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".mode").forEach(x=>x.classList.remove("on"));b.classList.add("on");MODE=b.dataset.m;SET=build(MODE);render();window.scrollTo(0,0)}));
+document.getElementById("newset").addEventListener("click",()=>{SET=build(MODE);render();window.scrollTo(0,0)});
+SET=build(MODE);render();
+</script>
+</body>
+</html>
